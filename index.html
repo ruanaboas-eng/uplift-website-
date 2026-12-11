@@ -220,10 +220,31 @@ main { padding-bottom: 85px; }
 </head>
 <body>
 
+
 <header>
-  <button class="header-icon" aria-label="Messages">☏</button>
+  <!-- Messages -->
+  <button class="header-icon" aria-label="Messages">
+    ✉
+  </button>
+
+  <!-- UPLIFT Logo -->
   <div class="logo">⬆ UPLIFT</div>
-  <button class="header-icon" onclick="toggleExplore()">☰</button>
+
+  <!-- Kundu Notifications -->
+  <button class="header-icon" aria-label="Notifications">
+    <svg width="28" height="28" viewBox="0 0 28 28"
+         fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round"
+         stroke-linejoin="round">
+      <path d="M7 5 Q14 1 21 5 L19 10 L21 22 Q14 26 7 22 L9 10 Z"/>
+      <path d="M9 10 Q14 13 19 10"/>
+      <path d="M11 22 L11 25 M17 22 L17 25"/>
+    </svg>
+  </button>
+
+  <!-- Menu -->
+  <button class="header-icon" onclick="toggleExplore()"
+          aria-label="Explore menu">☰</button>
 </header>
 
 <input class="search" placeholder="Search jobs, businesses or products">
