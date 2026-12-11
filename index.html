@@ -21,13 +21,18 @@ header {
   justify-content: space-between;
   border-bottom: 1px solid #eee;
 }
-.logo {
-  color: #16864d;
-  font-size: 30px;
-  font-weight: bold;
+.logo-arrow {
+  font-size: 1.35em;
+  vertical-align: -0.08em;
 }
 .header-icon {
-  font-size: 25px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  padding: 0;
   border: 0;
   background: white;
   cursor: pointer;
@@ -229,7 +234,7 @@ main { padding-bottom: 85px; }
 
     <!-- Kundu Notifications -->
     <button class="header-icon" aria-label="Notifications">
-      <svg width="28" height="28" viewBox="0 0 28 28"
+      <svg width="24" height="24" height="28" viewBox="0 0 28 28"
            fill="none" stroke="currentColor"
            stroke-width="2" stroke-linecap="round"
            stroke-linejoin="round">
@@ -240,7 +245,7 @@ main { padding-bottom: 85px; }
     </button>
   </div>
 
-  <div class="logo">⬆ UPLIFT</div>
+<div class="logo"><span class="logo-arrow">⬆</span> UPLIFT</div>
 
   <button class="header-icon" onclick="toggleExplore()"
           aria-label="Explore menu">☰</button>
