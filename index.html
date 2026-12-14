@@ -295,7 +295,9 @@ main { padding-bottom: 85px; }
 
 
 
-<input class="search" placeholder="Search jobs, businesses or products">
+<form id="searchForm">
+  <input class="search" id="searchInput" type="search" placeholder="Search jobs, businesses or products">
+</form>
 
 <nav class="categories">
   <span>For you</span>
@@ -389,7 +391,28 @@ function chooseReaction(name) {
 
 function toggleExplore() {
   document.getElementById("explorePanel").classList.toggle("show");
-}
+}document.getElementById("searchForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+  if (!query) return;
+
+  const items = document.querySelectorAll(".hiring, .post, .card, section, article");
+
+  let found = false;
+
+  items.forEach(function(item) {
+    if (!found && item.innerText.toLowerCase().includes(query)) {
+      item.scrollIntoView({ behavior: "smooth", block: "center" });
+      found = true;
+    }
+  });
+
+  if (!found) {
+    alert("No matching content found on this page yet.");
+  }
+});
 </script>
 
 </body>
