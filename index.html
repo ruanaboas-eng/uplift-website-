@@ -388,37 +388,50 @@ let reactionTotal = 0;
 function toggleReactions() {
   document.getElementById("reactionOptions").classList.toggle("show");
 }
-document.getElementById("searchForm").addEventListener("submit", function(event) {
-  event.preventDefault();
 
-  const input = document.getElementById("searchInput");
-  const query = input.value.trim().toLowerCase();
+function connectUpliftSearch() {
+  const searchForm = document.getElementById("searchForm");
 
-  if (!query) {
-    alert("Please enter something to search.");
+  if (!searchForm) {
+    console.error("UPLIFT search form not found.");
     return;
   }
 
-  const items = document.querySelectorAll(
-    ".hiring, .post, .card, section, article"
-  );
+  searchForm.addEventListener("submit", function(event) {
+    event.preventDefault();
 
-  let found = false;
+    const query = document.getElementById("searchInput").value.trim().toLowerCase();
 
-  items.forEach(function(item) {
-    if (!found && item.innerText.toLowerCase().includes(query)) {
-      item.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-      });
-      found = true;
+    if (!query) {
+      alert("Please enter something to search.");
+      return;
+    }
+
+    const items = document.querySelectorAll(
+      ".hiring, .post, .card, section, article"
+    );
+
+    let found = false;
+
+    items.forEach(function(item) {
+      if (!found && item.innerText.toLowerCase().includes(query)) {
+        item.scrollIntoView({ behavior: "smooth", block: "center" });
+        found = true;
+      }
+    });
+
+    if (!found) {
+      alert("No matching content found on this page yet.");
     }
   });
+}
 
-  if (!found) {
-    alert("No matching content found on this page yet.");
-  }
-});
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", connectUpliftSearch);
+} else {
+  connectUpliftSearch();
+}
+  
   
 
 function chooseReaction(name) {
