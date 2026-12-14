@@ -388,6 +388,38 @@ let reactionTotal = 0;
 function toggleReactions() {
   document.getElementById("reactionOptions").classList.toggle("show");
 }
+document.getElementById("searchForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const input = document.getElementById("searchInput");
+  const query = input.value.trim().toLowerCase();
+
+  if (!query) {
+    alert("Please enter something to search.");
+    return;
+  }
+
+  const items = document.querySelectorAll(
+    ".hiring, .post, .card, section, article"
+  );
+
+  let found = false;
+
+  items.forEach(function(item) {
+    if (!found && item.innerText.toLowerCase().includes(query)) {
+      item.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+      found = true;
+    }
+  });
+
+  if (!found) {
+    alert("No matching content found on this page yet.");
+  }
+});
+  
 
 function chooseReaction(name) {
   reactionTotal++;
@@ -398,28 +430,7 @@ function chooseReaction(name) {
 
 function toggleExplore() {
   document.getElementById("explorePanel").classList.toggle("show");
-}document.getElementById("searchForm").addEventListener("submit", function(event) {
-  event.preventDefault();
-
-  const query = document.getElementById("searchInput").value.trim().toLowerCase();
-
-  if (!query) return;
-
-  const items = document.querySelectorAll(".hiring, .post, .card, section, article");
-
-  let found = false;
-
-  items.forEach(function(item) {
-    if (!found && item.innerText.toLowerCase().includes(query)) {
-      item.scrollIntoView({ behavior: "smooth", block: "center" });
-      found = true;
-    }
-  });
-
-  if (!found) {
-    alert("No matching content found on this page yet.");
-  }
-});
+}
 </script>
 
 </body>
