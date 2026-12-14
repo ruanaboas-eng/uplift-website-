@@ -295,8 +295,15 @@ main { padding-bottom: 85px; }
 
 
 
-<form id="searchForm">
-  <input class="search" id="searchInput" type="search" placeholder="Search jobs, businesses or products">
+<form id="searchForm" style="position:relative; width:100%;">
+  <input class="search" id="searchInput" type="search"
+    placeholder="Search jobs, businesses or products"
+    style="width:100%; padding-right:50px;">
+
+  <button type="submit" aria-label="Search"
+    style="position:absolute; right:12px; top:50%; transform:translateY(-50%); border:0; background:transparent; cursor:pointer; font-size:22px;">
+    🔍
+  </button>
 </form>
 
 <nav class="categories">
