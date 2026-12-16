@@ -412,7 +412,7 @@ searchForm.addEventListener("submit", function(event) {
   
 alert("UPLIFT found " + items.length + " sections");
     let found = false;
-
+alert("Sports items found: " + document.querySelectorAll(".explore-item").length);
     items.forEach(function(item) {
       if (item.textContent.toLowerCase().includes(query)) {
         item.scrollIntoView({ behavior: "smooth", block: "center" });
