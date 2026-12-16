@@ -410,15 +410,19 @@ searchForm.addEventListener("submit", function(event) {
 
     const items = document.querySelectorAll(".hiring, .explore-item, main .card");
   
-alert("UPLIFT found " + items.length + " sections");
+
     let found = false;
-alert("Sports items found: " + document.querySelectorAll(".explore-item").length);
-    items.forEach(function(item) {
-      if (item.textContent.toLowerCase().includes(query)) {
-        item.scrollIntoView({ behavior: "smooth", block: "center" });
-        found = true;
-      }
+
+    for (const item of items) {
+  if (item.textContent.toLowerCase().includes(query)) {
+    item.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
     });
+    found = true;
+    break;
+  }
+}
 
     if (!found) {
       alert("No matching content found on this page yet.");
