@@ -360,42 +360,7 @@ button{cursor:pointer}
     <section class="comments-area" id="commentsArea"><input type="text" placeholder="Write a comment..." aria-label="Write a comment"></section>
   </article>
 </main>
-let selectedReaction = null;
 
-function toggleReaction(reaction) {
-  const reactions = ['like', 'love', 'laugh', 'sad', 'disagree'];
-
-  if (!reactions.includes(reaction)) return;
-
-  const previousReaction = selectedReaction;
-
-  if (previousReaction === reaction) {
-    selectedReaction = null;
-  } else {
-    selectedReaction = reaction;
-  }
-
-  const count = document.getElementById('likeCount');
-
-  if (count) {
-    const currentCount = Number(count.textContent) || 25;
-    const newCount = currentCount
-      - (previousReaction ? 1 : 0)
-      + (selectedReaction ? 1 : 0);
-
-    count.textContent = newCount;
-  }
-
-  const button = document.getElementById('likeButton');
-
-  if (button) {
-    button.setAttribute(
-      'aria-pressed',
-      String(selectedReaction !== null)
-    );
-    button.dataset.reaction = selectedReaction || '';
-  }
-}
 <nav class="bottom-nav" aria-label="Main navigation">
   <button class="nav-item active" type="button"><svg viewBox="0 0 36 36"><path d="m4 16 14-12 14 12v16H22V21h-8v11H4z"/></svg><span>Home</span></button>
   <button class="nav-item" type="button"><svg viewBox="0 0 36 36"><rect x="4" y="11" width="28" height="21" rx="2"/><path d="M13 11V6h10v5M4 19h28M16 19v4h4v-4"/></svg><span>Business</span></button>
