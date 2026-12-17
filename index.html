@@ -27,12 +27,12 @@ button{cursor:pointer}
 .category{border:2px solid var(--line);border-radius:30px;padding:10px 25px;font-size:clamp(17px,3.3vw,26px);background:#fff;color:#111}
 .category.active{background:var(--green);border-color:var(--green);color:white}
 .stories{
-  height:120px;
+  height:105px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:5px;
-  padding:8px 6px;
+  gap:3px;
+  padding:6px 5px;
   box-sizing:border-box;
   overflow:hidden;
   border-bottom:1px solid var(--line);
@@ -60,13 +60,31 @@ button{cursor:pointer}
 .own-story span{white-space:nowrap;margin-left:-7px}
 .own-story b{position:absolute;right:0;bottom:0;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-size:29px;line-height:32px}
 .story-circle{
-  width:58px;
-  height:58px;
-  flex:0 0 58px;
-  border:3px solid var(--green);
+  width:38px;
+  height:38px;
+  flex:0 0 38px;
+  border:2px solid var(--green);
   border-radius:50%;
   background:#f0f3f1;
   box-sizing:border-box;
+}
+  .story-next{
+  width:20px;
+  height:38px;
+  flex:0 0 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--green);
+  cursor:pointer;
+}
+
+.story-next svg{
+  width:20px;
+  height:20px;
 }
 .uplift-story{
   margin-left:0;
@@ -183,15 +201,29 @@ button{cursor:pointer}
 </nav>
 
 
+
 <section class="stories" aria-label="Stories">
   <div class="own-story">
     <span>Your story</span>
     <b>+</b>
   </div>
 
-  <div class="story-circle" aria-label="Included story"></div>
-  <div class="story-circle" aria-label="Included story"></div>
-  <div class="story-circle" aria-label="Included story"></div>
+  <div class="story-circle" aria-label="Included story 1"></div>
+  <div class="story-circle" aria-label="Included story 2"></div>
+  <div class="story-circle" aria-label="Included story 3"></div>
+  <div class="story-circle" aria-label="Included story 4"></div>
+  <div class="story-circle" aria-label="Included story 5"></div>
+  <div class="story-circle" aria-label="Included story 6"></div>
+
+  <button class="story-next" type="button"
+          onclick="showNextStories()"
+          aria-label="Show next six stories">
+    <svg viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2.5"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 18 6-6-6-6"/>
+    </svg>
+  </button>
 
   <div class="uplift-story" role="button" tabindex="0"
        aria-label="Explore UPLIFT"
@@ -203,6 +235,7 @@ button{cursor:pointer}
     <span>Explore</span>
   </div>
 </section>
+
 
 
 <section class="explore-panel" id="explorePanel">
