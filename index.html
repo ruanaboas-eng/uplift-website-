@@ -158,6 +158,56 @@ button{cursor:pointer}
 .action[aria-pressed="true"]{
   color:var(--green);
 }
+  .like-area{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  min-width:0;
+}
+
+.reaction-options{
+  position:absolute;
+  bottom:calc(100% + 8px);
+  left:0;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:7px;
+  background:#fff;
+  border:1px solid #ddd;
+  border-radius:12px;
+  box-shadow:0 3px 12px rgba(0,0,0,.15);
+  z-index:20;
+}
+
+.reaction-options[hidden]{
+  display:none;
+}
+
+.reaction-choice{
+  width:30px;
+  height:34px;
+  padding:3px;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+}
+
+.reaction-choice svg{
+  width:24px;
+  height:24px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.reaction-like{color:#239B58}
+.reaction-love{color:#E53935}
+.reaction-laugh{color:#E5B800}
+.reaction-sad{color:#888}
+.reaction-disagree{color:#111}
 
 .comments-area{display:none;padding:14px 18px;border-bottom:1px solid #ccc}
 .comments-area.show{display:block}
@@ -252,21 +302,100 @@ button{cursor:pointer}
     </header>
     <div class="caption">Caption area</div>
     <div class="post-photo-wrap"><img class="post-photo" src="uplift-post.jpg" alt="Tropical island landscape with palm trees, green mountains and blue sky"></div>
-    <section class="post-actions" aria-label="Post actions">
-      <button class="action" id="likeButton" type="button" aria-pressed="false" onclick="toggleLike()">
-        <svg viewBox="0 0 42 42"><path d="M21 35V7M8 20 21 7l13 13"/></svg><span class="action-label">Like</span><span class="action-count" id="likeCount">25</span>
+    
+<section class="post-actions">
+  <div class="like-area">
+    <button class="action" id="likeButton" type="button"
+            aria-pressed="false" aria-expanded="false"
+            onclick="toggleReactionMenu()">
+      <svg viewBox="0 0 42 42">
+        <path d="M21 35V7M8 20 21 7l13 13"/>
+      </svg>
+      <span class="action-label" id="likeLabel">Like</span>
+      <span class="action-count" id="likeCount">25</span>
+    </button>
+
+    <div class="reaction-options" id="reactionOptions" hidden>
+      <button type="button" class="reaction-choice reaction-like"
+              onclick="chooseReaction('Like')" aria-label="Like">
+        <svg viewBox="0 0 42 42"><path d="M21 35V7M8 20 21 7l13 13"/></svg>
       </button>
-      <button class="action" type="button" onclick="toggleComments()">
-        <svg viewBox="0 0 42 42"><path d="M6 7h30v23H18L8 37v-7H6z"/></svg><span class="action-label">Comments</span><span class="action-count">16</span>
+      <button type="button" class="reaction-choice reaction-love"
+              onclick="chooseReaction('Love')" aria-label="Love">
+        <svg viewBox="0 0 42 42"><path d="M21 35V7M8 20 21 7l13 13"/></svg>
       </button>
-      <button class="action" type="button" onclick="sharePost()">
-        <svg viewBox="0 0 42 42"><circle cx="10" cy="21" r="5"/><circle cx="32" cy="9" r="5"/><circle cx="32" cy="33" r="5"/><path d="m14 19 13-8M14 23l13 8"/></svg><span class="action-label">Share</span><span class="action-count">8</span>
+      <button type="button" class="reaction-choice reaction-laugh"
+              onclick="chooseReaction('Laugh')" aria-label="Laugh">
+        <svg viewBox="0 0 42 42"><path d="M21 35V7M8 20 21 7l13 13"/></svg>
       </button>
-    </section>
+      <button type="button" class="reaction-choice reaction-sad"
+              onclick="chooseReaction('Sad')" aria-label="Sad">
+        <svg viewBox="0 0 42 42"><path d="M21 7V35M8 22 21 35l13-13"/></svg>
+      </button>
+      <button type="button" class="reaction-choice reaction-disagree"
+              onclick="chooseReaction('Disagree')" aria-label="Disagree">
+        <svg viewBox="0 0 42 42"><path d="M21 7V35M8 22 21 35l13-13"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <button class="action" type="button" onclick="toggleComments()">
+    <svg viewBox="0 0 42 42"><path d="M6 7h30v23H18L8 37v-7H6z"/></svg>
+    <span class="action-label">Comments</span>
+    <span class="action-count">16</span>
+  </button>
+
+  <button class="action" type="button" onclick="sharePost()">
+    <svg viewBox="0 0 42 42">
+      <circle cx="10" cy="21" r="5"/>
+      <circle cx="32" cy="9" r="5"/>
+      <circle cx="32" cy="33" r="5"/>
+      <path d="m14 19 13-8M14 23l13 8"/>
+    </svg>
+    <span class="action-label">Share</span>
+    <span class="action-count">8</span>
+  </button>
+</section>
+
     <section class="comments-area" id="commentsArea"><input type="text" placeholder="Write a comment..." aria-label="Write a comment"></section>
   </article>
 </main>
+let selectedReaction = null;
 
+function toggleReaction(reaction) {
+  const reactions = ['like', 'love', 'laugh', 'sad', 'disagree'];
+
+  if (!reactions.includes(reaction)) return;
+
+  const previousReaction = selectedReaction;
+
+  if (previousReaction === reaction) {
+    selectedReaction = null;
+  } else {
+    selectedReaction = reaction;
+  }
+
+  const count = document.getElementById('likeCount');
+
+  if (count) {
+    const currentCount = Number(count.textContent) || 25;
+    const newCount = currentCount
+      - (previousReaction ? 1 : 0)
+      + (selectedReaction ? 1 : 0);
+
+    count.textContent = newCount;
+  }
+
+  const button = document.getElementById('likeButton');
+
+  if (button) {
+    button.setAttribute(
+      'aria-pressed',
+      String(selectedReaction !== null)
+    );
+    button.dataset.reaction = selectedReaction || '';
+  }
+}
 <nav class="bottom-nav" aria-label="Main navigation">
   <button class="nav-item active" type="button"><svg viewBox="0 0 36 36"><path d="m4 16 14-12 14 12v16H22V21h-8v11H4z"/></svg><span>Home</span></button>
   <button class="nav-item" type="button"><svg viewBox="0 0 36 36"><rect x="4" y="11" width="28" height="21" rx="2"/><path d="M13 11V6h10v5M4 19h28M16 19v4h4v-4"/></svg><span>Business</span></button>
@@ -276,12 +405,7 @@ button{cursor:pointer}
 </nav>
 
 <script>
-let liked = false;
-function toggleLike(){
-  liked = !liked;
-  document.getElementById('likeButton').setAttribute('aria-pressed', String(liked));
-  document.getElementById('likeCount').textContent = liked ? '26' : '25';
-}
+
 function toggleComments(){document.getElementById('commentsArea').classList.toggle('show');}
 function sharePost(){
   if(navigator.share){navigator.share({title:'UPLIFT post',text:'See this post on UPLIFT'}).catch(()=>{});}
