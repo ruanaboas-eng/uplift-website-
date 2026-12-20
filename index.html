@@ -469,6 +469,19 @@ function chooseReaction(reaction) {
   );
 
   button.dataset.reaction = selectedReaction || '';
+  const arrow = button.querySelector('svg path');
+
+if (arrow) {
+  const isDown = selectedReaction === 'Sad' ||
+                 selectedReaction === 'Disagree';
+
+  arrow.setAttribute(
+    'd',
+    isDown
+      ? 'M21 7V35M8 22 21 35l13-13'
+      : 'M21 35V7M8 20 21 7l13 13'
+  );
+}
 
   menu.hidden = true;
 
