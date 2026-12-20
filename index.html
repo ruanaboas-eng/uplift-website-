@@ -179,7 +179,7 @@ button{cursor:pointer}
   box-shadow:0 3px 12px rgba(0,0,0,.15);
   z-index:20;
 }
-
+visibility:visible;
 .reaction-options[hidden]{
   display:none;
 }
@@ -440,40 +440,7 @@ function chooseReaction(reaction) {
 }
 
 
-  const reactions = ['like', 'love', 'laugh', 'sad', 'disagree'];
-
-  if (!reactions.includes(reaction)) return;
-
-  const previousReaction = selectedReaction;
-
-  if (previousReaction === reaction) {
-    selectedReaction = null;
-  } else {
-    selectedReaction = reaction;
-  }
-
-  const count = document.getElementById('likeCount');
-
-  if (count) {
-    const currentCount = Number(count.textContent) || 25;
-    const newCount = currentCount
-      - (previousReaction ? 1 : 0)
-      + (selectedReaction ? 1 : 0);
-
-    count.textContent = newCount;
-  }
-
-  const button = document.getElementById('likeButton');
-
-  if (button) {
-    button.setAttribute(
-      'aria-pressed',
-      String(selectedReaction !== null)
-    );
-    button.dataset.reaction = selectedReaction || '';
-  }
-}
-
+  
 document.getElementById('searchForm').addEventListener('submit',function(event){
   event.preventDefault();
   const query=document.getElementById('searchInput').value.trim().toLowerCase();
