@@ -177,7 +177,7 @@ button{cursor:pointer}
   border:1px solid #ddd;
   border-radius:12px;
   box-shadow:0 3px 12px rgba(0,0,0,.15);
-  z-index:20;
+z-index:9999;
 }
 
 .reaction-options[hidden]{
@@ -396,6 +396,7 @@ function toggleReactionMenu() {
 }
 
 function chooseReaction(reaction) {
+  alert('You selected: ' + reaction);
   const reactions = ['Like', 'Love', 'Laugh', 'Sad', 'Disagree'];
 
   if (!reactions.includes(reaction)) return;
