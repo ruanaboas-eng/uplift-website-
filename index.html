@@ -208,6 +208,25 @@ z-index:9999;
 .reaction-laugh{color:#E5B800}
 .reaction-sad{color:#888}
 .reaction-disagree{color:#111}
+  #likeButton[data-reaction="Like"] {
+  color: #239B58;
+}
+
+#likeButton[data-reaction="Love"] {
+  color: #E53935;
+}
+
+#likeButton[data-reaction="Laugh"] {
+  color: #E5B800;
+}
+
+#likeButton[data-reaction="Sad"] {
+  color: #888888;
+}
+
+#likeButton[data-reaction="Disagree"] {
+  color: #111111;
+}
 
 .comments-area{display:none;padding:14px 18px;border-bottom:1px solid #ccc}
 .comments-area.show{display:block}
@@ -396,7 +415,6 @@ function toggleReactionMenu() {
 }
 
 function chooseReaction(reaction) {
-  alert('You selected: ' + reaction);
   const reactions = ['Like', 'Love', 'Laugh', 'Sad', 'Disagree'];
 
   if (!reactions.includes(reaction)) return;
