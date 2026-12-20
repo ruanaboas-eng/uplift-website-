@@ -185,17 +185,20 @@ z-index:9999;
 }
 
 .reaction-choice{
-  width:30px;
-  height:34px;
-  padding:3px;
+  width:48px;
+  height:48px;
+  padding:8px;
   border:0;
-  background:transparent;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   cursor:pointer;
 }
 
 .reaction-choice svg{
-  width:24px;
-  height:24px;
+  width:28px;
+height:28px;
   fill:none;
   stroke:currentColor;
   stroke-width:3;
@@ -203,11 +206,11 @@ z-index:9999;
   stroke-linejoin:round;
 }
 
-.reaction-like{color:#239B58}
-.reaction-love{color:#E53935}
-.reaction-laugh{color:#E5B800}
-.reaction-sad{color:#888}
-.reaction-disagree{color:#111}
+.reaction-like{background:#16A34A;color:#fff}
+.reaction-love{background:#EF4444;color:#fff}
+.reaction-laugh{background:#EAB308;color:#fff}
+.reaction-sad{background:#9CA3AF;color:#fff}
+.reaction-disagree{background:#171717;color:#fff}
   #likeButton[data-reaction="Like"] {
   color: #239B58;
 }
