@@ -517,7 +517,7 @@ height:28px;
   <button class="action" type="button" onclick="toggleComments()">
     <svg viewBox="0 0 42 42"><path d="M6 7h30v23H18L8 37v-7H6z"/></svg>
     <span class="action-label">Comments</span>
-    <span class="action-count">16</span>
+    <span class="action-count" id="commentCount">0</span>
   </button>
 
   <button class="action" type="button" onclick="sharePost()">
@@ -672,6 +672,8 @@ function addComment(){
   comment.style.borderRadius = '12px';
 
   commentsList.appendChild(comment);
+  document.getElementById('commentCount').textContent =
+  commentsList.children.length;
   input.value = '';
 }
   document.getElementById('commentInput').addEventListener('keydown', function(event){
