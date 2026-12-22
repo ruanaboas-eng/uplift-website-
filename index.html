@@ -710,6 +710,20 @@ function addComment(){
     addComment();
   }
 });
+document.addEventListener('click', function(event){
+  const menu = document.getElementById('reactionOptions');
+  const button = document.getElementById('likeButton');
+
+  if (!menu || !button) return;
+
+  if (
+    !menu.contains(event.target) &&
+    !button.contains(event.target)
+  ) {
+    menu.hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+  }
+});
 </script>
 </body>
       </html>
