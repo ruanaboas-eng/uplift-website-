@@ -657,6 +657,7 @@ document.getElementById('searchForm').addEventListener('submit',function(event){
 });
 document.querySelectorAll('.category').forEach(function(button){button.addEventListener('click',function(){document.querySelectorAll('.category').forEach(b=>b.classList.remove('active'));button.classList.add('active');});});
 
+
 function addComment(){
   const input = document.getElementById('commentInput');
   const commentsList = document.getElementById('commentsList');
@@ -665,22 +666,44 @@ function addComment(){
   if(!commentText) return;
 
   const comment = document.createElement('div');
-  comment.textContent = commentText;
+  comment.style.display = 'flex';
+  comment.style.alignItems = 'center';
+  comment.style.justifyContent = 'space-between';
+  comment.style.gap = '10px';
   comment.style.padding = '10px 12px';
   comment.style.marginBottom = '8px';
   comment.style.background = '#f0f3f1';
   comment.style.borderRadius = '12px';
 
+  const text = document.createElement('span');
+  text.textContent = commentText;
+  text.style.flex = '1';
+  text.style.overflowWrap = 'anywhere';
+
+  const deleteButton = document.createElement('button');
+  deleteButton.type = 'button';
+  deleteButton.textContent = 'Delete';
+  deleteButton.style.border = '0';
+  deleteButton.style.background = 'transparent';
+  deleteButton.style.color = '#b3261e';
+  deleteButton.style.fontWeight = 'bold';
+
+  deleteButton.addEventListener('click', function(){
+    comment.remove();
+    document.getElementById('commentCount').textContent =
+      commentsList.children.length;
+  });
+
+  comment.appendChild(text);
+  comment.appendChild(deleteButton);
   commentsList.appendChild(comment);
+
   document.getElementById('commentCount').textContent =
-  commentsList.children.length;
+    commentsList.children.length;
+
   input.value = '';
 }
-  document.getElementById('commentInput').addEventListener('keydown', function(event){
-  if(event.key === 'Enter'){
-    event.preventDefault();
-    addComment();
-  }
+  
 });
 </script>
 </body>
