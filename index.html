@@ -60,7 +60,7 @@ button{cursor:pointer}
 .search-wrap input{width:100%;height:64px;border:3px solid var(--line);border-radius:28px;padding:0 20px 0 78px;background:#fff;font-size:clamp(17px,3.4vw,27px);outline:none}
 .search-wrap input::placeholder{color:#858585;opacity:1}
 .search-icon{position:absolute;left:25px;top:50%;transform:translateY(-50%);width:32px;height:32px;pointer-events:none}
-.categories{display:flex;align-items:center;gap:14px;padding:0 18px 12px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.categories{display:flex;align-items:center;gap:14px;padding:0 18px 6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .categories::-webkit-scrollbar,.stories::-webkit-scrollbar{display:none}
 .category{border:2px solid var(--line);border-radius:30px;padding:10px 25px;font-size:clamp(17px,3.3vw,26px);background:#fff;color:#777777}
 .category.active{background:var(--green);border-color:var(--green);color:white}
@@ -394,14 +394,10 @@ height:28px;
   <button class="category" type="button">Products</button>
   <button class="category" type="button">Hiring now</button>
 </nav>
+  <div class="stories">
 
 
 
-<section class="stories" aria-label="Stories">
-  <div class="own-story">
-    <span>Your story</span>
-    <b>+</b>
-  </div>
 
   <div class="story-circle" aria-label="Included story 1"></div>
   <div class="story-circle" aria-label="Included story 2"></div>
@@ -428,6 +424,7 @@ height:28px;
       <path d="M24 42V22M24 25C12 25 6 18 6 8c11 0 18 6 18 17ZM24 31c0-10 7-16 18-16 0 10-6 17-18 17"/>
     </svg>
     <span>Explore</span>
+  </div>
   </div>
 </section>
 
