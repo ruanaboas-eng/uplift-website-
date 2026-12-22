@@ -317,9 +317,38 @@ height:28px;
 #likeButton[data-reaction="Sad"] svg{background:#9CA3AF}
 #likeButton[data-reaction="Disagree"] svg{background:#171717}
 
-.comments-area{display:none;padding:14px 18px;border-bottom:1px solid #ccc}
+
+.comments-area{
+  display:none;
+  padding:14px 18px;
+  border-bottom:1px solid #ccc;
+}
 .comments-area.show{display:block}
-.comments-area input{width:100%;padding:12px;border:1px solid #aaa;border-radius:8px}
+.comment-input-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.comment-input-row input{
+  flex:1;
+  min-width:0;
+  padding:12px;
+  border:1px solid #aaa;
+  border-radius:20px;
+  font-size:15px;
+}
+.comment-input-row button{
+  border:0;
+  border-radius:20px;
+  background:var(--green);
+  color:white;
+  padding:11px 17px;
+  font-weight:bold;
+}
+#commentsList{
+  margin-top:12px;
+}
+
 .explore-panel{display:none;padding:15px 18px;border-bottom:2px solid var(--line);background:#fff}
 .explore-panel.show{display:block}
 .explore-panel h3{margin:0 0 8px}
@@ -503,7 +532,23 @@ height:28px;
   </button>
 </section>
 
-    <section class="comments-area" id="commentsArea"><input type="text" placeholder="Write a comment..." aria-label="Write a comment"></section>
+    
+<section class="comments-area" id="commentsArea">
+  <div class="comment-input-row">
+    <input
+      type="text"
+      id="commentInput"
+      placeholder="Write a comment..."
+      aria-label="Write a comment"
+    >
+    <button type="button" id="sendCommentButton" onclick="addComment()">
+      Send
+    </button>
+  </div>
+
+  <div id="commentsList" aria-live="polite"></div>
+</section>
+
   </article>
 </main>
 
@@ -611,6 +656,25 @@ document.getElementById('searchForm').addEventListener('submit',function(event){
   else{alert('No matching content found on this page yet.');}
 });
 document.querySelectorAll('.category').forEach(function(button){button.addEventListener('click',function(){document.querySelectorAll('.category').forEach(b=>b.classList.remove('active'));button.classList.add('active');});});
+
+function addComment(){
+  const input = document.getElementById('commentInput');
+  const commentsList = document.getElementById('commentsList');
+  const commentText = input.value.trim();
+
+  if(!commentText) return;
+
+  const comment = document.createElement('div');
+  comment.textContent = commentText;
+  comment.style.padding = '10px 12px';
+  comment.style.marginBottom = '8px';
+  comment.style.background = '#f0f3f1';
+  comment.style.borderRadius = '12px';
+
+  commentsList.appendChild(comment);
+  input.value = '';
+}
+  
 </script>
 </body>
       </html>
