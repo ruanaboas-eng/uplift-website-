@@ -564,9 +564,23 @@ height:28px;
 
 function toggleComments(){document.getElementById('commentsArea').classList.toggle('show');}
 function sharePost(){
-  if(navigator.share){navigator.share({title:'UPLIFT post',text:'See this post on UPLIFT'}).catch(()=>{});}
-  else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>alert('Page link copied.')).catch(()=>alert('Sharing is not available on this browser.'));}
-  else{alert('Sharing is not available on this browser.');}
+  const shareData = {
+    title: 'UPLIFT post',
+    text: 'See this post on UPLIFT!',
+    url: location.href
+  };
+
+  if(navigator.share){
+    navigator.share(shareData).catch(()=>{});
+  }
+  else if(navigator.clipboard){
+    navigator.clipboard.writeText(location.href)
+      .then(()=>alert('Page link copied.'))
+      .catch(()=>alert('Sharing is not available on this browser.'));
+  }
+  else{
+    alert('Sharing is not available on this browser.');
+  }
 }
 function toggleExplore(){document.getElementById('explorePanel').classList.toggle('show');}
   
