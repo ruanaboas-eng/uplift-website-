@@ -425,11 +425,14 @@ height:28px;
 }
 
 .story-avatar{
-  width:38px;
-  height:38px;
+  width:52px;
+  height:82px;
+  flex:0 0 52px;
   border:2px solid var(--green);
   border-radius:50%;
   background:#f0f3f1;
+  box-sizing:border-box;
+  overflow:hidden;
 }
 
 #storyTime{
@@ -447,12 +450,26 @@ height:28px;
   font-size:32px;
 }
 
+
 .story-content{
   flex:1;
+  min-height:0;
+  width:100%;
+  position:relative;
   display:flex;
   align-items:center;
   justify-content:center;
+  overflow:hidden;
   color:white;
+  background:#000;
+}
+
+.story-content img,
+.story-content video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
 }
 
 .story-navigation{
@@ -462,11 +479,37 @@ height:28px;
   z-index:1;
 }
 
+
 .story-navigation button{
   flex:1;
   border:0;
   background:transparent;
+  position:relative;
+  cursor:pointer;
 }
+
+.story-navigation button:first-child::after{
+  content:"‹";
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:rgba(255,255,255,0.65);
+  font-size:38px;
+  font-weight:300;
+}
+
+.story-navigation button:last-child::after{
+  content:"›";
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:rgba(255,255,255,0.65);
+  font-size:38px;
+  font-weight:300;
+}
+
 
 .story-viewer-actions{
   display:flex;
@@ -932,13 +975,35 @@ function openStoryViewer(userIndex){
   showCurrentStory();
 }
 
+
 function showCurrentStory(){
   const user = upliftStories[currentStoryUser];
   const story = user.stories[currentStoryIndex];
 
   document.getElementById('storyUserName').textContent = user.name;
   document.getElementById('storyTime').textContent = story.time || "Just now";
-  document.getElementById('storyContent').textContent = story.text || "";
+
+  const content = document.getElementById('storyContent');
+  content.replaceChildren();
+
+  if(story.image){
+    const img = document.createElement('img');
+    img.src = story.image;
+    img.alt = "UPLIFT story";
+    content.appendChild(img);
+  }
+  else if(story.video){
+    const video = document.createElement('video');
+    video.src = story.video;
+    video.autoplay = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.loop = true;
+    content.appendChild(video);
+  }
+  else {
+    content.textContent = story.text || "";
+  }
 
   document.getElementById('storyProgress').innerHTML =
     user.stories.map((item,index) =>
@@ -946,23 +1011,48 @@ function showCurrentStory(){
     ).join('');
 }
 
+
+
 function nextStory(){
   const user = upliftStories[currentStoryUser];
 
   if(currentStoryIndex < user.stories.length - 1){
     currentStoryIndex++;
     showCurrentStory();
+  }else if(currentStoryUser < upliftStories.length - 1){
+    currentStoryUser++;
+    currentStoryIndex = 0;
+
+    if(upliftStories[currentStoryUser].stories.length > 0){
+      showCurrentStory();
+    }else{
+      closeStoryViewer();
+    }
   }else{
     closeStoryViewer();
   }
 }
 
+
+
 function previousStory(){
   if(currentStoryIndex > 0){
     currentStoryIndex--;
     showCurrentStory();
+  }else if(currentStoryUser > 0){
+    currentStoryUser--;
+
+    const previousUser = upliftStories[currentStoryUser];
+
+    if(previousUser.stories.length > 0){
+      currentStoryIndex = previousUser.stories.length - 1;
+      showCurrentStory();
+    }else{
+      closeStoryViewer();
+    }
   }
 }
+
 
 function closeStoryViewer(){
   document.getElementById('storyViewer').hidden = true;
