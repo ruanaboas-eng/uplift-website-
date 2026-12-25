@@ -123,7 +123,22 @@ button{cursor:pointer}
   color:var(--green);
   cursor:pointer;
 }
+.included-stories{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+}
 
+.included-stories .story-circle{
+  display:none;
+}
+
+.included-stories .story-circle:nth-child(-n+4){
+  display:block;
+}
 .story-next svg{
   width:20px;
   height:20px;
@@ -361,6 +376,121 @@ height:28px;
 .create-button{width:58px;height:58px;border:0;border-radius:50%;background:var(--orange);color:white;font-size:56px;font-weight:300;line-height:52px;display:flex;align-items:center;justify-content:center}
 @media(min-width:700px){body{max-width:720px;margin:0 auto;border-left:1px solid #ddd;border-right:1px solid #ddd}.bottom-nav{left:50%;transform:translateX(-50%);max-width:720px}}
 @media(max-width:380px){.topbar{padding-left:12px;padding-right:12px;grid-template-columns:35px 1fr 84px}.top-actions{gap:8px}.logo{font-size:29px}.logo svg{width:37px;height:37px}.category{padding:9px 16px}.bottom-nav{height:88px}.nav-item{font-size:15px}}
+
+/* UPLIFT STORY VIEWER */
+
+.story-viewer[hidden]{
+  display:none !important;
+}
+
+.story-viewer{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:#101410;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+.story-viewer-header{
+  position:relative;
+  padding:14px 14px 10px;
+  z-index:2;
+}
+
+.story-progress{
+  display:flex;
+  gap:4px;
+  margin-bottom:16px;
+}
+
+.story-progress span{
+  height:3px;
+  flex:1;
+  border-radius:5px;
+  background:#777;
+}
+
+.story-progress span.active{
+  background:var(--green);
+}
+
+.story-profile{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:13px;
+}
+
+.story-avatar{
+  width:38px;
+  height:38px;
+  border:2px solid var(--green);
+  border-radius:50%;
+  background:#f0f3f1;
+}
+
+#storyTime{
+  color:#bbb;
+  font-size:11px;
+}
+
+.story-close{
+  position:absolute;
+  right:15px;
+  top:55px;
+  border:0;
+  background:transparent;
+  color:white;
+  font-size:32px;
+}
+
+.story-content{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+}
+
+.story-navigation{
+  position:absolute;
+  inset:80px 0 100px;
+  display:flex;
+  z-index:1;
+}
+
+.story-navigation button{
+  flex:1;
+  border:0;
+  background:transparent;
+}
+
+.story-viewer-actions{
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  padding:15px 5px;
+  border-top:1px solid #444;
+  z-index:2;
+}
+
+.story-viewer-actions button{
+  border:0;
+  background:transparent;
+  color:white;
+  font-size:12px;
+  padding:8px 4px;
+}
+
+.story-viewer-footer{
+  padding:8px 16px 18px;
+  color:#bbb;
+  font-size:12px;
+}
+
 </style>
 </head>
 <body>
@@ -431,14 +561,34 @@ height:28px;
 
 
 
+<div class="included-stories">
+    
+<div class="story-circle" role="button" tabindex="0"
+     aria-label="Included story 1"
+     onclick="openStoryViewer(0)"></div>
 
-    <div class="story-circle" aria-label="Included story 1"></div>
-  <div class="story-circle" aria-label="Included story 2"></div>
-  <div class="story-circle" aria-label="Included story 3"></div>
-  <div class="story-circle" aria-label="Included story 4"></div>
+<div class="story-circle" role="button" tabindex="0"
+     aria-label="Included story 2"
+     onclick="openStoryViewer(1)"></div>
 
+<div class="story-circle" role="button" tabindex="0"
+     aria-label="Included story 3"
+     onclick="openStoryViewer(2)"></div>
 
-<button class="story-next" type="button"
+<div class="story-circle" role="button" tabindex="0"
+     aria-label="Included story 4"
+     onclick="openStoryViewer(3)"></div>
+    
+<div class="story-circle" role="button" tabindex="0"
+     aria-label="Included story 5"
+     onclick="openStoryViewer(4)"></div>
+
+<div class="story-circle" role="button" tabindex="0"
+     aria-label="Included story 6"
+     onclick="openStoryViewer(5)"></div>
+  </div>
+
+    <button class="story-next" type="button"
         onclick="showNextStories()"
         aria-label="Show more Included stories">
   <svg viewBox="0 0 24 24" fill="none"
@@ -738,7 +888,129 @@ document.addEventListener('click', function(event){
     button.setAttribute('aria-expanded', 'false');
   }
 });
+
+/* UPLIFT STORY VIEWER */
+
+let currentStoryUser = 0;
+let currentStoryIndex = 0;
+
+const upliftStories = [
+  {name:"Included User 1", stories:[]},
+  {name:"Included User 2", stories:[]},
+  {name:"Included User 3", stories:[]},
+  {name:"Included User 4", stories:[]},
+  {name:"Included User 5", stories:[]},
+  {name:"Included User 6", stories:[]}
+];
+
+function openStoryViewer(userIndex){
+  const user = upliftStories[userIndex];
+  if(!user || user.stories.length === 0){
+    alert("No stories available yet.");
+    return;
+  }
+
+  currentStoryUser = userIndex;
+  currentStoryIndex = 0;
+
+  document.getElementById('storyViewer').hidden = false;
+  showCurrentStory();
+}
+
+function showCurrentStory(){
+  const user = upliftStories[currentStoryUser];
+  const story = user.stories[currentStoryIndex];
+
+  document.getElementById('storyUserName').textContent = user.name;
+  document.getElementById('storyTime').textContent = story.time || "Just now";
+  document.getElementById('storyContent').textContent = story.text || "";
+
+  document.getElementById('storyProgress').innerHTML =
+    user.stories.map((item,index) =>
+      `<span class="${index <= currentStoryIndex ? 'active' : ''}"></span>`
+    ).join('');
+}
+
+function nextStory(){
+  const user = upliftStories[currentStoryUser];
+
+  if(currentStoryIndex < user.stories.length - 1){
+    currentStoryIndex++;
+    showCurrentStory();
+  }else{
+    closeStoryViewer();
+  }
+}
+
+function previousStory(){
+  if(currentStoryIndex > 0){
+    currentStoryIndex--;
+    showCurrentStory();
+  }
+}
+
+function closeStoryViewer(){
+  document.getElementById('storyViewer').hidden = true;
+}
+  let showingNextStories = false;
+
+function showNextStories(){
+  const stories = document.querySelectorAll(
+    '.included-stories .story-circle'
+  );
+
+  showingNextStories = !showingNextStories;
+
+  stories.forEach((story, index) => {
+    story.style.display =
+      (showingNextStories ? index >= 2 : index < 4)
+        ? 'block'
+        : 'none';
+  });
+}
+
 </script>
+  
+<!-- UPLIFT STORY VIEWER -->
+<div id="storyViewer" class="story-viewer" hidden>
+
+  <div class="story-viewer-header">
+    <div class="story-progress" id="storyProgress"></div>
+
+    <div class="story-profile">
+      <div class="story-avatar" id="storyAvatar"></div>
+      <span id="storyUserName">UPLIFT User</span>
+      <span id="storyTime">Just now</span>
+    </div>
+
+    <button type="button" class="story-close"
+            onclick="closeStoryViewer()">×</button>
+  </div>
+
+  <div class="story-content" id="storyContent">
+  </div>
+
+  <div class="story-navigation">
+    <button type="button" onclick="previousStory()"
+            aria-label="Previous story"></button>
+    <button type="button" onclick="nextStory()"
+            aria-label="Next story"></button>
+  </div>
+
+  <div class="story-viewer-actions">
+    <button type="button">↑ Like</button>
+    <button type="button">Comment</button>
+    <button type="button">Share</button>
+    <button type="button">Message</button>
+  </div>
+
+  <div class="story-viewer-footer">
+    <span id="storyViewCount">0 views</span>
+  </div>
+
+</div>
+<!-- END UPLIFT STORY VIEWER -->
+  
 </body>
       </html>
   
