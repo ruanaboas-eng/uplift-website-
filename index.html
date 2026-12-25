@@ -424,16 +424,18 @@ height:28px;
   font-size:13px;
 }
 
+
 .story-avatar{
-  width:52px;
-  height:82px;
-  flex:0 0 52px;
+  width:34px;
+  height:46px;
+  flex:0 0 34px;
   border:2px solid var(--green);
   border-radius:50%;
   background:#f0f3f1;
   box-sizing:border-box;
   overflow:hidden;
 }
+
 
 #storyTime{
   color:#bbb;
@@ -1013,25 +1015,30 @@ function showCurrentStory(){
 
 
 
+
 function nextStory(){
   const user = upliftStories[currentStoryUser];
 
   if(currentStoryIndex < user.stories.length - 1){
     currentStoryIndex++;
     showCurrentStory();
-  }else if(currentStoryUser < upliftStories.length - 1){
-    currentStoryUser++;
-    currentStoryIndex = 0;
+    return;
+  }
 
-    if(upliftStories[currentStoryUser].stories.length > 0){
-      showCurrentStory();
-    }else{
-      closeStoryViewer();
-    }
-  }else{
-    closeStoryViewer();
+  let nextUser = currentStoryUser + 1;
+
+  while(nextUser < upliftStories.length &&
+        upliftStories[nextUser].stories.length === 0){
+    nextUser++;
+  }
+
+  if(nextUser < upliftStories.length){
+    currentStoryUser = nextUser;
+    currentStoryIndex = 0;
+    showCurrentStory();
   }
 }
+
 
 
 
