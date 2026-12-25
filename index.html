@@ -894,14 +894,29 @@ document.addEventListener('click', function(event){
 let currentStoryUser = 0;
 let currentStoryIndex = 0;
 
+
 const upliftStories = [
-  {name:"Included User 1", stories:[]},
-  {name:"Included User 2", stories:[]},
-  {name:"Included User 3", stories:[]},
-  {name:"Included User 4", stories:[]},
-  {name:"Included User 5", stories:[]},
-  {name:"Included User 6", stories:[]}
+  {name:"Included User 1", stories:[
+    {text:"Welcome to UPLIFT! 💚", time:"Just now"},
+    {text:"Connecting the World. Empowering Everyone! 🌍", time:"Just now"}
+  ]},
+  {name:"Included User 2", stories:[
+    {text:"A brighter future starts today! 🌟", time:"Just now"}
+  ]},
+  {name:"Included User 3", stories:[
+    {text:"Keep moving forward! 💪", time:"Just now"}
+  ]},
+  {name:"Included User 4", stories:[
+    {text:"Sharing opportunities with everyone! 🤝", time:"Just now"}
+  ]},
+  {name:"Included User 5", stories:[
+    {text:"Believe in your dreams! ❤️", time:"Just now"}
+  ]},
+  {name:"Included User 6", stories:[
+    {text:"Together we rise! 🚀", time:"Just now"}
+  ]}
 ];
+
 
 function openStoryViewer(userIndex){
   const user = upliftStories[userIndex];
