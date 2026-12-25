@@ -941,7 +941,7 @@ let currentStoryIndex = 0;
 
 
 const upliftStories = [
-  {name:"Included User 1", stories:[
+  {name:"Included User 1", avatar:"https://i.pravatar.cc/150?img=12", stories:[
     {text:"Welcome to UPLIFT! 💚", time:"Just now"},
     {text:"Connecting the World. Empowering Everyone! 🌍", time:"Just now"}
   ]},
@@ -984,6 +984,14 @@ function showCurrentStory(){
 
   document.getElementById('storyUserName').textContent = user.name;
   document.getElementById('storyTime').textContent = story.time || "Just now";
+  const avatar = document.getElementById('storyAvatar');
+
+avatar.style.backgroundImage = user.avatar
+  ? `url("${user.avatar}")`
+  : "none";
+
+avatar.style.backgroundSize = "cover";
+avatar.style.backgroundPosition = "center";
 
   const content = document.getElementById('storyContent');
   content.replaceChildren();
