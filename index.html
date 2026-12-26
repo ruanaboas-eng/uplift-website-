@@ -754,8 +754,15 @@ height:28px;
   <button class="nav-item" type="button"><svg viewBox="0 0 36 36"><rect x="3" y="7" width="30" height="22" rx="4"/><path d="m15 13 9 5-9 5z"/></svg><span>Reels</span></button>
   <button class="nav-item" type="button"><svg viewBox="0 0 36 36"><circle cx="18" cy="11" r="7"/><path d="M5 33c0-8 5-12 13-12s13 4 13 12"/></svg><span>People</span></button>
 </nav>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+  const SUPABASE_URL = 'https://staqyfwpwebpxrbsfpuc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_jIpZLg8T4x1wc2lvweDm0A_dTM4NVFw';
+
+const upliftSupabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 function toggleComments(){document.getElementById('commentsArea').classList.toggle('show');}
 function sharePost(){
