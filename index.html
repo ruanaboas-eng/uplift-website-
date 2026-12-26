@@ -1138,6 +1138,428 @@ function showNextStories(){
 </div>
 <!-- END UPLIFT STORY VIEWER -->
   
+<style>
+#uplift-auth-open {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 9000;
+  border: 0;
+  border-radius: 22px;
+  padding: 10px 17px;
+  background: #168b45;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+#uplift-auth-userbar {
+  display: none;
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 9000;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+#uplift-auth-userbar button {
+  border: 0;
+  background: #168b45;
+  color: white;
+  border-radius: 14px;
+  padding: 6px 10px;
+  margin-left: 6px;
+}
+#uplift-auth-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #fff;
+  overflow-y: auto;
+  padding: 25px 16px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+#uplift-auth-card {
+  width: 100%;
+  max-width: 390px;
+  margin: 35px auto;
+  padding: 28px 23px;
+  box-sizing: border-box;
+  border: 1px solid #e3eee6;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px rgba(0,0,0,.06);
+  position: relative;
+}
+#uplift-auth-close {
+  position: absolute;
+  top: 13px;
+  right: 15px;
+  border: 0;
+  background: transparent;
+  font-size: 25px;
+  color: #666;
+  cursor: pointer;
+}
+#uplift-auth-logo {
+  text-align: center;
+  color: #168b45;
+  font-size: 30px;
+  font-weight: 800;
+  margin: 10px 0 4px;
+}
+#uplift-auth-tagline {
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  margin-bottom: 27px;
+}
+#uplift-auth-tabs {
+  display: flex;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 22px;
+}
+.uplift-auth-tab {
+  flex: 1;
+  padding: 12px 5px;
+  border: 0;
+  background: white;
+  color: #777;
+  font-weight: 700;
+  cursor: pointer;
+}
+.uplift-auth-tab.active {
+  color: #168b45;
+  border-bottom: 3px solid #168b45;
+}
+#uplift-auth-card label {
+  display: block;
+  margin: 14px 0 6px;
+  color: #333;
+  font-size: 13px;
+  font-weight: 700;
+}
+#uplift-auth-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #d8ded9;
+  border-radius: 9px;
+  font-size: 15px;
+  outline-color: #168b45;
+}
+#uplift-auth-submit {
+  width: 100%;
+  margin-top: 21px;
+  padding: 14px;
+  border: 0;
+  border-radius: 9px;
+  background: #168b45;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#uplift-auth-forgot {
+  display: block;
+  text-align: right;
+  margin-top: 12px;
+  color: #168b45;
+  font-size: 13px;
+  cursor: pointer;
+}
+#uplift-auth-message {
+  display: none;
+  margin-top: 15px;
+  padding: 11px;
+  border-radius: 8px;
+  background: #eff8f1;
+  color: #176b35;
+  font-size: 13px;
+  line-height: 1.5;
+}
+#uplift-auth-security {
+  margin-top: 23px;
+  text-align: center;
+  color: #777;
+  font-size: 11px;
+  line-height: 1.6;
+}
+#uplift-auth-account-note {
+  margin-top: 17px;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+.uplift-auth-password-row {
+  display: flex;
+  gap: 7px;
+}
+.uplift-auth-password-row input {
+  flex: 1;
+  min-width: 0;
+}
+.uplift-auth-password-row button {
+  border: 1px solid #d8ded9;
+  background: white;
+  border-radius: 9px;
+  padding: 0 10px;
+  color: #168b45;
+  cursor: pointer;
+}
+</style>
+
+<button id="uplift-auth-open" type="button">Log in / Sign up</button>
+
+<div id="uplift-auth-userbar">
+  <span id="uplift-auth-useremail"></span>
+  <button id="uplift-auth-signout" type="button">Sign out</button>
+</div>
+
+<div id="uplift-auth-screen">
+  <div id="uplift-auth-card">
+    <button id="uplift-auth-close" type="button" aria-label="Close">×</button>
+
+    <div id="uplift-auth-logo">↑ UPLIFT</div>
+    <div id="uplift-auth-tagline">
+      Connecting the World. Empowering Everyone.
+    </div>
+
+    <div id="uplift-auth-tabs">
+      <button class="uplift-auth-tab active" id="uplift-auth-login-tab" type="button">
+        Log In
+      </button>
+      <button class="uplift-auth-tab" id="uplift-auth-signup-tab" type="button">
+        Create Account
+      </button>
+    </div>
+
+    <form id="uplift-auth-form">
+      <label for="uplift-auth-email">Email address</label>
+      <input id="uplift-auth-email" type="email" placeholder="Enter your email" required autocomplete="email">
+
+      <label for="uplift-auth-password">Password</label>
+      <div class="uplift-auth-password-row">
+        <input id="uplift-auth-password" type="password" placeholder="Enter your password" required autocomplete="current-password">
+        <button id="uplift-auth-show-password" type="button">Show</button>
+      </div>
+
+      <div id="uplift-auth-confirm-wrap" hidden>
+        <label for="uplift-auth-confirm">Confirm password</label>
+        <input id="uplift-auth-confirm" type="password" placeholder="Enter password again" autocomplete="new-password">
+      </div>
+
+      <span id="uplift-auth-forgot">Forgot password?</span>
+
+      <button id="uplift-auth-submit" type="submit">Log In</button>
+    </form>
+
+    <div id="uplift-auth-message" role="status"></div>
+
+    <div id="uplift-auth-account-note" hidden>
+      Your new account starts as a Personal account.
+      You can apply for an Organization account after signing in
+      using the same login.
+    </div>
+
+    <div id="uplift-auth-security">
+      🔒 Your account is protected by UPLIFT authentication.
+      Never share your password with anyone.
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var authScreen = document.getElementById('uplift-auth-screen');
+  var openButton = document.getElementById('uplift-auth-open');
+  var userBar = document.getElementById('uplift-auth-userbar');
+  var userEmail = document.getElementById('uplift-auth-useremail');
+  var form = document.getElementById('uplift-auth-form');
+  var emailInput = document.getElementById('uplift-auth-email');
+  var passwordInput = document.getElementById('uplift-auth-password');
+  var confirmInput = document.getElementById('uplift-auth-confirm');
+  var confirmWrap = document.getElementById('uplift-auth-confirm-wrap');
+  var submitButton = document.getElementById('uplift-auth-submit');
+  var message = document.getElementById('uplift-auth-message');
+  var loginTab = document.getElementById('uplift-auth-login-tab');
+  var signupTab = document.getElementById('uplift-auth-signup-tab');
+  var forgotButton = document.getElementById('uplift-auth-forgot');
+  var accountNote = document.getElementById('uplift-auth-account-note');
+  var mode = 'login';
+
+  function showMessage(text) {
+    message.textContent = text;
+    message.style.display = 'block';
+  }
+
+  function clearMessage() {
+    message.textContent = '';
+    message.style.display = 'none';
+  }
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    clearMessage();
+
+    loginTab.classList.toggle('active', mode === 'login');
+    signupTab.classList.toggle('active', mode === 'signup');
+
+    confirmWrap.hidden = mode !== 'signup';
+    accountNote.hidden = mode !== 'signup';
+    forgotButton.style.display = mode === 'login' ? 'block' : 'none';
+
+    passwordInput.autocomplete =
+      mode === 'signup' ? 'new-password' : 'current-password';
+
+    submitButton.textContent =
+      mode === 'signup' ? 'Create Account' : 'Log In';
+  }
+
+  openButton.addEventListener('click', function () {
+    authScreen.style.display = 'block';
+  });
+
+  document.getElementById('uplift-auth-close').addEventListener('click', function () {
+    authScreen.style.display = 'none';
+  });
+
+  loginTab.addEventListener('click', function () {
+    setMode('login');
+  });
+
+  signupTab.addEventListener('click', function () {
+    setMode('signup');
+  });
+
+  document.getElementById('uplift-auth-show-password')
+    .addEventListener('click', function () {
+      var isHidden = passwordInput.type === 'password';
+      passwordInput.type = isHidden ? 'text' : 'password';
+      confirmInput.type = isHidden ? 'text' : 'password';
+      this.textContent = isHidden ? 'Hide' : 'Show';
+    });
+
+  forgotButton.addEventListener('click', async function () {
+    clearMessage();
+
+    var email = emailInput.value.trim();
+
+    if (!email) {
+      showMessage('Please enter your email address first.');
+      return;
+    }
+
+    var result = await upliftSupabase.auth.resetPasswordForEmail(email, {
+      redirectTo: 'https://ruanaboas-eng.github.io/uplift-website-/'
+    });
+
+    if (result.error) {
+      showMessage(result.error.message);
+    } else {
+      showMessage('If an account exists for this email, a password reset link will be sent.');
+    }
+  });
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    clearMessage();
+
+    var email = emailInput.value.trim();
+    var password = passwordInput.value;
+
+    if (mode === 'signup') {
+      if (password.length < 8) {
+        showMessage('Please use a password with at least 8 characters.');
+        return;
+      }
+
+      if (password !== confirmInput.value) {
+        showMessage('Your passwords do not match.');
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Creating account...';
+
+      var signupResult = await upliftSupabase.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          emailRedirectTo: 'https://ruanaboas-eng.github.io/uplift-website-/'
+        }
+      });
+
+      submitButton.disabled = false;
+      submitButton.textContent = 'Create Account';
+
+      if (signupResult.error) {
+        showMessage(signupResult.error.message);
+      } else {
+        showMessage(
+          'Your registration request was received. Check your email for a confirmation link if email confirmation is enabled.'
+        );
+      }
+
+    } else {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Logging in...';
+
+      var loginResult = await upliftSupabase.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+      submitButton.disabled = false;
+      submitButton.textContent = 'Log In';
+
+      if (loginResult.error) {
+        showMessage(loginResult.error.message);
+      } else {
+        authScreen.style.display = 'none';
+        showMessage(''); 
+        updateUserBar(loginResult.data.user);
+      }
+    }
+  });
+
+  function updateUserBar(user) {
+    if (user) {
+      userEmail.textContent = user.email;
+      userBar.style.display = 'block';
+      openButton.style.display = 'none';
+    } else {
+      userBar.style.display = 'none';
+      openButton.style.display = 'block';
+    }
+  }
+
+  document.getElementById('uplift-auth-signout')
+    .addEventListener('click', async function () {
+      var result = await upliftSupabase.auth.signOut();
+
+      if (result.error) {
+        alert(result.error.message);
+      } else {
+        updateUserBar(null);
+      }
+    });
+
+  upliftSupabase.auth.getSession().then(function (result) {
+    updateUserBar(result.data.session ? result.data.session.user : null);
+  });
+
+  upliftSupabase.auth.onAuthStateChange(function (event, session) {
+    updateUserBar(session ? session.user : null);
+  });
+
+})();
+</script>
+  
 </body>
       </html>
   
