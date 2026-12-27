@@ -746,13 +746,60 @@ height:28px;
 
   </article>
 </main>
+  
+<section id="peoplePage" hidden>
+  <header class="people-header">
+    <h2>People</h2>
+    <p>Discover people and build meaningful connections.</p>
+  </header>
+
+  <div class="people-search">
+    <input
+      type="search"
+      id="peopleSearch"
+      placeholder="Search people..."
+      aria-label="Search people"
+    >
+  </div>
+
+  <section class="people-section">
+    <h3>Includers</h3>
+    <p>People who have sent you inclusion requests.</p>
+    <div id="includersList">
+      No inclusion requests yet.
+    </div>
+  </section>
+
+  <section class="people-section">
+    <h3>Included</h3>
+    <p>Your mutual connections on UPLIFT.</p>
+    <div id="includedList">
+      No Included members yet.
+    </div>
+  </section>
+
+  <section class="people-section">
+    <h3>Connections</h3>
+    <p>People connected with your profile.</p>
+    <div id="connectionsList">
+      No Connections yet.
+    </div>
+  </section>
+</section>
+
 
 <nav class="bottom-nav" aria-label="Main navigation">
-  <button class="nav-item active" type="button"><svg viewBox="0 0 36 36"><path d="m4 16 14-12 14 12v16H22V21h-8v11H4z"/></svg><span>Home</span></button>
+  <button class="nav-item active" type="button" onclick="openHomePage()"><svg viewBox="0 0 36 36"><path d="m4 16 14-12 14 12v16H22V21h-8v11H4z"/></svg><span>Home</span></button>
   <button class="nav-item" type="button"><svg viewBox="0 0 36 36"><rect x="4" y="11" width="28" height="21" rx="2"/><path d="M13 11V6h10v5M4 19h28M16 19v4h4v-4"/></svg><span>Business</span></button>
   <button class="create-button" type="button" aria-label="Create">+</button>
   <button class="nav-item" type="button"><svg viewBox="0 0 36 36"><rect x="3" y="7" width="30" height="22" rx="4"/><path d="m15 13 9 5-9 5z"/></svg><span>Reels</span></button>
-  <button class="nav-item" type="button"><svg viewBox="0 0 36 36"><circle cx="18" cy="11" r="7"/><path d="M5 33c0-8 5-12 13-12s13 4 13 12"/></svg><span>People</span></button>
+ <button class="nav-item" type="button" onclick="openPeoplePage()">
+  <svg viewBox="0 0 36 36">
+    <circle cx="18" cy="11" r="7"/>
+    <path d="M5 33c0-8 5-12 13-12s13 4 13 12"/>
+  </svg>
+  <span>People</span>
+</button>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1548,6 +1595,36 @@ function showNextStories(){
         updateUserBar(null);
       }
     });
+
+function openPeoplePage() {
+  document.querySelector('main').hidden = true;
+  document.getElementById('peoplePage').hidden = false;
+
+  document.querySelectorAll('.nav-item').forEach(function (item) {
+    item.classList.remove('active');
+  });
+
+  document.querySelectorAll('.nav-item').forEach(function (item) {
+    if (item.textContent.trim() === 'People') {
+      item.classList.add('active');
+    }
+  });
+}
+
+function openHomePage() {
+  document.getElementById('peoplePage').hidden = true;
+  document.querySelector('main').hidden = false;
+
+  document.querySelectorAll('.nav-item').forEach(function (item) {
+    item.classList.remove('active');
+  });
+
+  document.querySelectorAll('.nav-item').forEach(function (item) {
+    if (item.textContent.trim() === 'Home') {
+      item.classList.add('active');
+    }
+  });
+}
 
   upliftSupabase.auth.getSession().then(function (result) {
     updateUserBar(result.data.session ? result.data.session.user : null);
