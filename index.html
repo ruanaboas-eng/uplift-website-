@@ -1596,7 +1596,8 @@ function showNextStories(){
       }
     });
 
-function openPeoplePage() {
+
+window.openPeoplePage = function () {
   document.querySelector('main').hidden = true;
   document.getElementById('peoplePage').hidden = false;
 
@@ -1609,9 +1610,9 @@ function openPeoplePage() {
       item.classList.add('active');
     }
   });
-}
+};
 
-function openHomePage() {
+window.openHomePage = function () {
   document.getElementById('peoplePage').hidden = true;
   document.querySelector('main').hidden = false;
 
@@ -1624,7 +1625,8 @@ function openHomePage() {
       item.classList.add('active');
     }
   });
-}
+};
+
 
   upliftSupabase.auth.getSession().then(function (result) {
     updateUserBar(result.data.session ? result.data.session.user : null);
