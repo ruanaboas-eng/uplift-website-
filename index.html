@@ -732,6 +732,55 @@ main[hidden],
   opacity: 0.6;
 }
 
+/* UPLIFT INCOMING REQUEST LAYOUT */
+
+#includingList .includer-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px;
+}
+
+#includingList .connection-avatar {
+  width: 60px;
+  height: 60px;
+}
+
+#includingList .connection-details {
+  flex: 1;
+  min-width: 100px;
+}
+
+.inclusion-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.inclusion-actions button {
+  border: none;
+  border-radius: 7px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.inclusion-actions button:first-child {
+  background: #16834a;
+  color: #ffffff;
+}
+
+.inclusion-actions button:last-child {
+  background: #222222;
+  color: #ffffff;
+}
+
+.inclusion-actions button:disabled {
+  opacity: 0.6;
+}
+
 </style>
 </head>
 <body>
@@ -1977,11 +2026,34 @@ async function loadIncludingRequests() {
     const card = document.createElement('div');
     card.className = 'includer-card';
 
+    const avatar = document.createElement('div');
+    avatar.className = 'connection-avatar';
+
+    if (request.avatar_url) {
+      const profileImage = document.createElement('img');
+      profileImage.src = request.avatar_url;
+      profileImage.alt = 'Profile picture';
+      avatar.appendChild(profileImage);
+    } else {
+      avatar.textContent = 'U';
+    }
+
+    const details = document.createElement('div');
+    details.className = 'connection-details';
+
     const name = document.createElement('div');
+    name.className = 'connection-name';
     name.textContent = request.full_name || 'UPLIFT Member';
 
     const location = document.createElement('div');
+    location.className = 'connection-location';
     location.textContent = request.location || '';
+
+    details.appendChild(name);
+    details.appendChild(location);
+
+    const actions = document.createElement('div');
+    actions.className = 'inclusion-actions';
 
     const acceptButton = document.createElement('button');
     acceptButton.type = 'button';
@@ -1989,6 +2061,7 @@ async function loadIncludingRequests() {
 
     acceptButton.addEventListener('click', async function () {
       acceptButton.disabled = true;
+      rejectButton.disabled = true;
 
       const { error } = await window.upliftSupabase.rpc(
         'respond_to_inclusion_request',
@@ -2001,6 +2074,7 @@ async function loadIncludingRequests() {
       if (error) {
         console.error('Accept error:', error);
         acceptButton.disabled = false;
+        rejectButton.disabled = false;
         alert('Could not accept this request.');
         return;
       }
@@ -2014,6 +2088,7 @@ async function loadIncludingRequests() {
     rejectButton.textContent = 'Reject';
 
     rejectButton.addEventListener('click', async function () {
+      acceptButton.disabled = true;
       rejectButton.disabled = true;
 
       const { error } = await window.upliftSupabase.rpc(
@@ -2026,6 +2101,7 @@ async function loadIncludingRequests() {
 
       if (error) {
         console.error('Reject error:', error);
+        acceptButton.disabled = false;
         rejectButton.disabled = false;
         alert('Could not reject this request.');
         return;
@@ -2035,14 +2111,17 @@ async function loadIncludingRequests() {
       await loadIncluders();
     });
 
-    card.appendChild(name);
-    card.appendChild(location);
-    card.appendChild(acceptButton);
-    card.appendChild(rejectButton);
+    actions.appendChild(acceptButton);
+    actions.appendChild(rejectButton);
+
+    card.appendChild(avatar);
+    card.appendChild(details);
+    card.appendChild(actions);
 
     list.appendChild(card);
   });
 }
+
 
 /* LOAD INCLUDED MEMBERS */
 async function loadIncludedMembers() {
