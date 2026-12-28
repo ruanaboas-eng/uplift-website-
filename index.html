@@ -1699,12 +1699,7 @@ window.openPeoplePage = function () {
 };
 
 
-  document.querySelectorAll('.nav-item').forEach(function (item) {
-    if (item.textContent.trim() === 'Home') {
-      item.classList.add('active');
-    }
-  });
-};
+
 
 
   upliftSupabase.auth.getSession().then(function (result) {
