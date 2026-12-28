@@ -953,8 +953,10 @@ const upliftSupabase = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+  
+window.upliftSupabase = upliftSupabase;
 
-function toggleComments(){document.getElementById('commentsArea').classList.toggle('show');}
+  function toggleComments(){document.getElementById('commentsArea').classList.toggle('show');}
 function sharePost(){
   const shareData = {
     title: 'UPLIFT post',
@@ -1285,7 +1287,6 @@ function showNextStories(){
         : 'none';
   });
 }
-
 </script>
   
 <!-- UPLIFT STORY VIEWER -->
@@ -1774,6 +1775,8 @@ window.openPeoplePage = function () {
       item.classList.add('active');
     }
   });
+
+  loadIncluders();
 };
 /* OPEN CONNECTIONS VIEW */
 window.openConnectionsView = function () {
@@ -1797,7 +1800,72 @@ window.closeConnectionsView = function () {
 
 
 
+/* LOAD UPLIFT INCLUDERS */
+async function loadIncluders() {
+  const list = document.getElementById('includersList');
 
+  if (!list) return;
+
+  list.textContent = 'Loading members...';
+
+  const { data, error } =
+    await upliftSupabase.rpc('discover_personal_members');
+
+  if (error) {
+    console.error('Includers error:', error);
+    list.textContent = 'Could not load members. Please try again.';
+    return;
+  }
+
+  list.replaceChildren();
+
+  if (!data || data.length === 0) {
+    list.textContent = 'No members to display yet.';
+    return;
+  }
+
+  data.forEach(function (member) {
+    const card = document.createElement('div');
+    card.className = 'includer-card';
+
+    const name = document.createElement('div');
+    name.textContent = member.full_name || 'UPLIFT Member';
+
+    const location = document.createElement('div');
+    location.textContent = member.location || '';
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Include';
+
+    button.addEventListener('click', async function () {
+      button.disabled = true;
+      button.textContent = 'Sending...';
+
+      const { error: sendError } =
+        await upliftSupabase.rpc('send_inclusion_request', {
+          target_member_id: member.member_id
+        });
+
+      if (sendError) {
+        console.error('Inclusion request error:', sendError);
+        button.disabled = false;
+        button.textContent = 'Try again';
+        alert('Could not send your inclusion request.');
+        return;
+      }
+
+      button.textContent = 'Request sent';
+      await loadIncluders();
+    });
+
+    card.appendChild(name);
+    card.appendChild(location);
+    card.appendChild(button);
+
+    list.appendChild(card);
+  });
+}
   upliftSupabase.auth.getSession().then(function (result) {
     updateUserBar(result.data.session ? result.data.session.user : null);
   });
