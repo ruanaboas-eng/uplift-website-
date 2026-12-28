@@ -538,68 +538,109 @@ height:28px;
 /* UPLIFT PEOPLE PAGE */
 
 #peoplePage {
-  padding: 16px;
-  padding-bottom: 90px;
-  background: #ffffff;
+  padding: 18px 16px 100px;
   min-height: 100vh;
+  background: #ffffff;
 }
 
-.people-header {
-  margin-bottom: 20px;
+#peoplePage[hidden],
+#connectionsView[hidden] {
+  display: none !important;
 }
 
-.people-header h2 {
-  font-size: 24px;
-  font-weight: 700;
-  color: #16834a;
-  margin: 0 0 6px;
+/* INCLUDING TOP ROW */
+.people-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
 }
 
-.people-header p {
-  font-size: 14px;
-  color: #777777;
+.people-top-row h2 {
   margin: 0;
-}
-
-.people-search {
-  margin-bottom: 24px;
-}
-
-.people-search input {
-  width: 100%;
-  padding: 13px 16px;
-  border: 1px solid #dddddd;
-  border-radius: 12px;
-  font-size: 15px;
-  outline: none;
-}
-
-.people-search input:focus {
-  border-color: #16834a;
-}
-
-.people-section {
-  margin-bottom: 24px;
-  padding: 18px;
-  background: #f8faf8;
-  border-radius: 14px;
-}
-
-.people-section h3 {
-  font-size: 18px;
   color: #16834a;
-  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
 }
 
-.people-section p {
+/* CONNECTION LINK */
+.connection-link {
+  border: none;
+  background: transparent;
+  color: #16834a;
   font-size: 13px;
-  color: #777777;
-  margin: 0 0 14px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 8px 0 8px 8px;
+  cursor: pointer;
 }
 
-.people-section div {
-  font-size: 14px;
+.connection-link span {
+  font-size: 18px;
+  margin-left: 3px;
+}
+
+/* SUBTITLE */
+.people-subtitle {
+  color: #777777;
+  font-size: 13px;
+  margin: 0 0 18px;
+}
+
+/* INCLUDING REQUESTS */
+.people-section {
+  margin: 0 0 28px;
+  padding: 16px;
+  background: #f7faf8;
+  border-radius: 12px;
+  min-height: 65px;
+}
+
+.people-empty {
   color: #888888;
+  font-size: 14px;
+  padding: 8px 0;
+}
+
+/* INCLUDERS */
+.people-discover {
+  margin-top: 24px;
+}
+
+.people-discover h2 {
+  margin: 0 0 7px;
+  color: #16834a;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.people-discover p {
+  margin: 0 0 16px;
+  color: #777777;
+  font-size: 13px;
+}
+
+#includersList {
+  color: #888888;
+  font-size: 14px;
+}
+
+/* CONNECTIONS VIEW */
+.connection-back {
+  border: none;
+  background: transparent;
+  color: #16834a;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px;
+  cursor: pointer;
+}
+
+#connectionsList {
+  margin-top: 18px;
+  color: #888888;
+  font-size: 14px;
 }
 </style>
 </head>
@@ -812,45 +853,70 @@ height:28px;
   </article>
 </main>
   
-<section id="peoplePage" hidden>
-  <header class="people-header">
-    <h2>People</h2>
-    <p>Discover people and build meaningful connections.</p>
-  </header>
 
-  <div class="people-search">
-    <input
-      type="search"
-      id="peopleSearch"
-      placeholder="Search people..."
-      aria-label="Search people"
-    >
+<section id="peoplePage" hidden>
+
+  <!-- INCLUDING HEADER -->
+  <div class="people-top-row">
+    <h2>Including</h2>
+
+    <button
+      type="button"
+      class="connection-link"
+      onclick="openConnectionsView()">
+      CONNECTION
+      <span>→</span>
+    </button>
   </div>
 
-  <section class="people-section">
-    <h3>Includers</h3>
-    <p>People who have sent you inclusion requests.</p>
+  <p class="people-subtitle">
+    Pending inclusion requests
+  </p>
+
+  <!-- PENDING REQUESTS -->
+  <section class="people-section" id="includingList">
+    <div class="people-empty">
+      No pending inclusion requests yet.
+    </div>
+  </section>
+
+  <!-- INCLUDERS -->
+  <section class="people-discover">
+
+    <h2>Includers</h2>
+
+    <p>
+      Discover members and send inclusion requests.
+    </p>
+
     <div id="includersList">
-      No inclusion requests yet.
+      No members to display yet.
     </div>
+
   </section>
 
-  <section class="people-section">
-    <h3>Included</h3>
-    <p>Your mutual connections on UPLIFT.</p>
-    <div id="includedList">
-      No Included members yet.
-    </div>
-  </section>
+  <!-- SEPARATE CONNECTIONS VIEW -->
+  <section id="connectionsView" hidden>
 
-  <section class="people-section">
-    <h3>Connections</h3>
-    <p>People connected with your profile.</p>
+    <div class="people-top-row">
+      <h2>Connections</h2>
+
+      <button
+        type="button"
+        class="connection-back"
+        onclick="closeConnectionsView()">
+        ← Back
+      </button>
+    </div>
+
     <div id="connectionsList">
       No Connections yet.
     </div>
+
   </section>
+
 </section>
+
 
 
 <nav class="bottom-nav" aria-label="Main navigation">
@@ -1697,7 +1763,23 @@ window.openPeoplePage = function () {
     }
   });
 };
+/* OPEN CONNECTIONS VIEW */
+window.openConnectionsView = function () {
+  document.getElementById('includingList').hidden = true;
+  document.querySelector('.people-subtitle').hidden = true;
+  document.querySelector('.people-discover').hidden = true;
 
+  document.getElementById('connectionsView').hidden = false;
+};
+
+/* CLOSE CONNECTIONS VIEW */
+window.closeConnectionsView = function () {
+  document.getElementById('includingList').hidden = false;
+  document.querySelector('.people-subtitle').hidden = false;
+  document.querySelector('.people-discover').hidden = false;
+
+  document.getElementById('connectionsView').hidden = true;
+};
 
 
 
