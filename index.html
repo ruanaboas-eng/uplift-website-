@@ -1776,7 +1776,8 @@ window.openPeoplePage = function () {
     }
   });
 
-  loadIncluders();
+   loadIncluders();
+  loadIncludingRequests();
 };
 /* OPEN CONNECTIONS VIEW */
 window.openConnectionsView = function () {
@@ -1866,6 +1867,104 @@ async function loadIncluders() {
     list.appendChild(card);
   });
 }
+ 
+/* LOAD INCOMING INCLUSION REQUESTS */
+async function loadIncludingRequests() {
+  const list = document.getElementById('includingList');
+
+  if (!list) return;
+
+  list.textContent = 'Loading requests...';
+
+  const { data, error } =
+    await window.upliftSupabase.rpc(
+      'get_incoming_inclusion_requests'
+    );
+
+  if (error) {
+    console.error('Incoming requests error:', error);
+    list.textContent = 'Could not load requests. Please try again.';
+    return;
+  }
+
+  list.replaceChildren();
+
+  if (!data || data.length === 0) {
+    list.textContent = 'No pending inclusion requests yet.';
+    return;
+  }
+
+  data.forEach(function (request) {
+    const card = document.createElement('div');
+    card.className = 'includer-card';
+
+    const name = document.createElement('div');
+    name.textContent = request.full_name || 'UPLIFT Member';
+
+    const location = document.createElement('div');
+    location.textContent = request.location || '';
+
+    const acceptButton = document.createElement('button');
+    acceptButton.type = 'button';
+    acceptButton.textContent = 'Accept';
+
+    acceptButton.addEventListener('click', async function () {
+      acceptButton.disabled = true;
+
+      const { error } = await window.upliftSupabase.rpc(
+        'respond_to_inclusion_request',
+        {
+          request_id: request.request_id,
+          decision: 'accepted'
+        }
+      );
+
+      if (error) {
+        console.error('Accept error:', error);
+        acceptButton.disabled = false;
+        alert('Could not accept this request.');
+        return;
+      }
+
+      await loadIncludingRequests();
+      await loadIncluders();
+    });
+
+    const rejectButton = document.createElement('button');
+    rejectButton.type = 'button';
+    rejectButton.textContent = 'Reject';
+
+    rejectButton.addEventListener('click', async function () {
+      rejectButton.disabled = true;
+
+      const { error } = await window.upliftSupabase.rpc(
+        'respond_to_inclusion_request',
+        {
+          request_id: request.request_id,
+          decision: 'rejected'
+        }
+      );
+
+      if (error) {
+        console.error('Reject error:', error);
+        rejectButton.disabled = false;
+        alert('Could not reject this request.');
+        return;
+      }
+
+      await loadIncludingRequests();
+      await loadIncluders();
+    });
+
+    card.appendChild(name);
+    card.appendChild(location);
+    card.appendChild(acceptButton);
+    card.appendChild(rejectButton);
+
+    list.appendChild(card);
+  });
+}
+
   upliftSupabase.auth.getSession().then(function (result) {
     updateUserBar(result.data.session ? result.data.session.user : null);
   });
