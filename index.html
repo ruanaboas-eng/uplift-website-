@@ -1787,6 +1787,7 @@ window.openConnectionsView = function () {
   document.querySelector('.people-discover').hidden = true;
 
   document.getElementById('connectionsView').hidden = false;
+  loadIncludedMembers();
 };
 
 /* CLOSE CONNECTIONS VIEW */
@@ -1964,7 +1965,49 @@ async function loadIncludingRequests() {
     list.appendChild(card);
   });
 }
+/* LOAD INCLUDED MEMBERS */
+async function loadIncludedMembers() {
+  const list = document.getElementById('connectionsList');
 
+  if (!list) return;
+
+  list.textContent = 'Loading Connections...';
+
+  const { data, error } =
+    await upliftSupabase.rpc('get_included_members');
+
+  if (error) {
+    console.error('Included members error:', error);
+    list.textContent = 'Could not load Connections. Please try again.';
+    return;
+  }
+
+  list.replaceChildren();
+
+  if (!data || data.length === 0) {
+    list.textContent = 'No Connections yet.';
+    return;
+  }
+
+  data.forEach(function (member) {
+    const card = document.createElement('div');
+    card.className = 'includer-card';
+
+    const name = document.createElement('div');
+    name.textContent = member.full_name || 'UPLIFT Member';
+
+    const status = document.createElement('div');
+    status.textContent = 'Included';
+    status.style.color = '#16834a';
+    status.style.fontSize = '12px';
+    status.style.fontWeight = '600';
+
+    card.appendChild(name);
+    card.appendChild(status);
+
+    list.appendChild(card);
+  });
+}
   upliftSupabase.auth.getSession().then(function (result) {
     updateUserBar(result.data.session ? result.data.session.user : null);
   });
