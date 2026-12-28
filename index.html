@@ -651,6 +651,9 @@ main[hidden],
 #peoplePage[hidden] {
   display: none !important;
 }
+.people-top-row[hidden] {
+  display: none !important;
+}
 </style>
 </head>
 <body>
@@ -1774,6 +1777,7 @@ window.openPeoplePage = function () {
 };
 /* OPEN CONNECTIONS VIEW */
 window.openConnectionsView = function () {
+  document.querySelector('#peoplePage > .people-top-row').hidden = true;
   document.getElementById('includingList').hidden = true;
   document.querySelector('.people-subtitle').hidden = true;
   document.querySelector('.people-discover').hidden = true;
@@ -1783,6 +1787,7 @@ window.openConnectionsView = function () {
 
 /* CLOSE CONNECTIONS VIEW */
 window.closeConnectionsView = function () {
+  document.querySelector('#peoplePage > .people-top-row').hidden = false;
   document.getElementById('includingList').hidden = false;
   document.querySelector('.people-subtitle').hidden = false;
   document.querySelector('.people-discover').hidden = false;
