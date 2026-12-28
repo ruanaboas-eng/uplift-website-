@@ -654,6 +654,70 @@ main[hidden],
 .people-top-row[hidden] {
   display: none !important;
 }
+
+/* UPLIFT CONNECTIONS MEMBER CARDS */
+
+.connection-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 10px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+}
+
+.connection-avatar {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 2px solid #16834a;
+  border-radius: 15px;
+  background: #f1f6f2;
+}
+
+.connection-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.connection-name {
+  color: #222222;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.connection-location {
+  color: #777777;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.connection-status {
+  color: #16834a;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.uninclude-button {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 7px;
+  background: #222222;
+  color: #ffffff;
+  padding: 9px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.uninclude-button:disabled {
+  opacity: 0.6;
+}
+
 </style>
 </head>
 <body>
@@ -1965,6 +2029,7 @@ async function loadIncludingRequests() {
     list.appendChild(card);
   });
 }
+
 /* LOAD INCLUDED MEMBERS */
 async function loadIncludedMembers() {
   const list = document.getElementById('connectionsList');
@@ -1991,23 +2056,78 @@ async function loadIncludedMembers() {
 
   data.forEach(function (member) {
     const card = document.createElement('div');
-    card.className = 'includer-card';
+    card.className = 'connection-card';
+
+    const avatar = document.createElement('img');
+    avatar.className = 'connection-avatar';
+    avatar.alt = 'Profile picture';
+    avatar.src = member.avatar_url || '';
+    
+    if (!member.avatar_url) {
+      avatar.style.display = 'none';
+    }
+
+    const details = document.createElement('div');
+    details.className = 'connection-details';
 
     const name = document.createElement('div');
+    name.className = 'connection-name';
     name.textContent = member.full_name || 'UPLIFT Member';
 
-    const status = document.createElement('div');
-    status.textContent = 'Included';
-    status.style.color = '#16834a';
-    status.style.fontSize = '12px';
-    status.style.fontWeight = '600';
+    const location = document.createElement('div');
+    location.className = 'connection-location';
+    location.textContent = member.location || '';
 
-    card.appendChild(name);
-    card.appendChild(status);
+    const status = document.createElement('div');
+    status.className = 'connection-status';
+    status.textContent = 'Included';
+
+    details.appendChild(name);
+    details.appendChild(location);
+    details.appendChild(status);
+
+    const unincludeButton = document.createElement('button');
+    unincludeButton.type = 'button';
+    unincludeButton.className = 'uninclude-button';
+    unincludeButton.textContent = 'Uninclude';
+
+    unincludeButton.addEventListener('click', async function () {
+      const confirmed = confirm(
+        'Are you sure you want to Uninclude this member?'
+      );
+
+      if (!confirmed) return;
+
+      unincludeButton.disabled = true;
+      unincludeButton.textContent = 'Please wait...';
+
+      const { error } = await upliftSupabase.rpc(
+        'uninclude_member',
+        {
+          target_member_id: member.member_id
+        }
+      );
+
+      if (error) {
+        console.error('Uninclude error:', error);
+        alert('Could not Uninclude this member. Please try again.');
+        unincludeButton.disabled = false;
+        unincludeButton.textContent = 'Uninclude';
+        return;
+      }
+
+      await loadIncludedMembers();
+      await loadIncluders();
+    });
+
+    card.appendChild(avatar);
+    card.appendChild(details);
+    card.appendChild(unincludeButton);
 
     list.appendChild(card);
   });
 }
+
   upliftSupabase.auth.getSession().then(function (result) {
     updateUserBar(result.data.session ? result.data.session.user : null);
   });
