@@ -2122,7 +2122,33 @@ async function loadIncludingRequests() {
   });
 }
 
+/* OPEN MEMBER PROFILE */
+window.openMemberProfile = async function (memberId) {
+  if (!memberId) {
+    alert('Member profile could not be identified.');
+    return;
+  }
 
+  const { data, error } = await upliftSupabase.rpc(
+    'get_profile_for_viewer',
+    {
+      target_profile_id: memberId
+    }
+  );
+
+  if (error) {
+    console.error('Profile access error:', error);
+    alert('Could not load this profile. Please try again.');
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    alert('This member has not granted you permission to view their private profile.');
+    return;
+  }
+
+  console.log('Permitted member profile:', data[0]);
+};
 /* LOAD INCLUDED MEMBERS */
 async function loadIncludedMembers() {
   const list = document.getElementById('connectionsList');
