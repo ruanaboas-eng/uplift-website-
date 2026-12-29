@@ -1053,8 +1053,15 @@ main[hidden],
     </div>
 
   </section>
+</section>
+
+<!-- UPLIFT MEMBER PROFILE -->
+<section id="memberProfilePage" hidden>
+
+  <!-- OUR NEW PROFILE CODE WILL GO HERE -->
 
 </section>
+
 
 
 
@@ -1957,9 +1964,14 @@ async function loadIncluders() {
     const card = document.createElement('div');
     card.className = 'includer-card';
 
-    const name = document.createElement('div');
-    name.textContent = member.full_name || 'UPLIFT Member';
+    const name = document.createElement('button');
+name.type = 'button';
+name.className = 'member-name-link';
+name.textContent = member.full_name || 'UPLIFT Member';
 
+name.addEventListener('click', function () {
+  openMemberProfile(member.member_id);
+});
     const location = document.createElement('div');
     location.textContent = member.location || '';
 
@@ -1995,7 +2007,59 @@ async function loadIncluders() {
     list.appendChild(card);
   });
 }
- 
+ /* OPEN UPLIFT MEMBER PROFILE */
+async function openMemberProfile(memberId) {
+  const profilePage = document.getElementById('memberProfilePage');
+
+  if (!profilePage) return;
+
+  profilePage.hidden = false;
+  document.getElementById('peoplePage').hidden = true;
+  document.querySelector('main').hidden = true;
+
+  document.querySelector('.search-wrap').hidden = true;
+  document.querySelector('.categories').hidden = true;
+  document.querySelector('.stories').hidden = true;
+
+  profilePage.textContent = 'Loading member profile...';
+
+  const { data, error } = await upliftSupabase.rpc(
+    'get_profile_for_viewer_v2',
+    { target_profile_id: memberId }
+  );
+
+  if (error) {
+    console.error('Member profile error:', error);
+    profilePage.textContent = 'Could not load this profile. Please try again.';
+    return;
+  }
+
+  const member = Array.isArray(data) ? data[0] : data;
+
+  if (!member) {
+    profilePage.textContent = 'This profile is unavailable or you do not have permission to view it.';
+    return;
+  }
+
+  profilePage.textContent = '';
+
+  const heading = document.createElement('h2');
+  heading.textContent = member.full_name || 'UPLIFT Member';
+
+  const location = document.createElement('p');
+  location.textContent = [
+    member.city,
+    member.state_province,
+    member.country
+  ].filter(Boolean).join(' · ') || member.location || 'Location not added';
+
+  const bio = document.createElement('p');
+  bio.textContent = member.bio || 'No introduction added yet.';
+
+  profilePage.appendChild(heading);
+  profilePage.appendChild(location);
+  profilePage.appendChild(bio);
+}
 /* LOAD INCOMING INCLUSION REQUESTS */
 async function loadIncludingRequests() {
   const list = document.getElementById('includingList');
