@@ -2125,9 +2125,11 @@ async function loadIncludingRequests() {
 /* OPEN MEMBER PROFILE */
 window.openMemberProfile = async function (memberId) {
   if (!memberId) {
-    alert('Member profile could not be identified.');
-    return;
-  }
+  alert('Member ID is missing!');
+  return;
+}
+
+alert('Member ID received: ' + memberId);
 
   const { data, error } = await upliftSupabase.rpc(
     'get_profile_for_viewer',
