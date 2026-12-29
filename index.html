@@ -2139,10 +2139,12 @@ alert('Member ID received: ' + memberId);
   );
 
   if (error) {
-    console.error('Profile access error:', error);
-    alert('Could not load this profile. Please try again.');
-    return;
-  }
+  alert('SUPABASE ERROR: ' + error.message);
+  console.error('Profile access error:', error);
+  return;
+}
+
+alert('SUPABASE SUCCESS! Profile data: ' + JSON.stringify(data));
 
   if (!data || data.length === 0) {
     alert('This member has not granted you permission to view their private profile.');
