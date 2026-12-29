@@ -2169,9 +2169,22 @@ if (member.avatar_url) {
     details.className = 'connection-details';
 
     const name = document.createElement('div');
-    name.className = 'connection-name';
-    name.textContent = member.full_name || 'UPLIFT Member';
+name.className = 'connection-name';
+name.textContent = member.full_name || 'UPLIFT Member';
+name.style.cursor = 'pointer';
+name.setAttribute('role', 'button');
+name.setAttribute('tabindex', '0');
 
+name.addEventListener('click', function () {
+  openMemberProfile(member.member_id);
+});
+
+name.addEventListener('keydown', function (event) {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    openMemberProfile(member.member_id);
+  }
+});
     const location = document.createElement('div');
     location.className = 'connection-location';
     location.textContent = member.location || '';
