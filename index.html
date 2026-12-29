@@ -2125,11 +2125,9 @@ async function loadIncludingRequests() {
 /* OPEN MEMBER PROFILE */
 window.openMemberProfile = async function (memberId) {
   if (!memberId) {
-  alert('Member ID is missing!');
-  return;
-}
-
-alert('Member ID received: ' + memberId);
+    alert('Member profile could not be identified.');
+    return;
+  }
 
   const { data, error } = await upliftSupabase.rpc(
     'get_profile_for_viewer',
@@ -2139,19 +2137,58 @@ alert('Member ID received: ' + memberId);
   );
 
   if (error) {
-  alert('SUPABASE ERROR: ' + error.message);
-  console.error('Profile access error:', error);
-  return;
-}
-
-alert('SUPABASE SUCCESS! Profile data: ' + JSON.stringify(data));
+    console.error('Profile access error:', error);
+    alert('Could not load this profile. Please try again.');
+    return;
+  }
 
   if (!data || data.length === 0) {
     alert('This member has not granted you permission to view their private profile.');
     return;
   }
 
-  console.log('Permitted member profile:', data[0]);
+  const member = data[0];
+
+  const profilePage = document.createElement('section');
+  profilePage.id = 'memberProfilePage';
+  profilePage.style.cssText =
+    'position:fixed;inset:0;background:white;z-index:9999;overflow-y:auto;padding:20px;font-family:Arial,sans-serif;';
+
+  const backButton = document.createElement('button');
+  backButton.textContent = '← Back';
+  backButton.style.cssText = 'padding:10px 16px;margin-bottom:25px;';
+  backButton.addEventListener('click', function () {
+    profilePage.remove();
+  });
+
+  const name = document.createElement('h2');
+  name.textContent = member.full_name || 'UPLIFT Member';
+
+  const avatar = document.createElement('div');
+  avatar.style.cssText =
+    'width:100px;height:100px;border-radius:50%;background:#e8f5e9;display:flex;align-items:center;justify-content:center;margin-bottom:20px;overflow:hidden;';
+
+  if (member.avatar_url) {
+    const image = document.createElement('img');
+    image.src = member.avatar_url;
+    image.alt = 'Profile picture';
+    image.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+    avatar.appendChild(image);
+  } else {
+    avatar.textContent = 'U';
+    avatar.style.fontSize = '36px';
+    avatar.style.color = '#16833b';
+  }
+
+  const location = document.createElement('p');
+  location.textContent = member.location || 'Location not provided';
+
+  profilePage.appendChild(backButton);
+  profilePage.appendChild(avatar);
+  profilePage.appendChild(name);
+  profilePage.appendChild(location);
+
+  document.body.appendChild(profilePage);
 };
 /* LOAD INCLUDED MEMBERS */
 async function loadIncludedMembers() {
