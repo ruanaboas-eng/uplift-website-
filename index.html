@@ -1058,7 +1058,41 @@ main[hidden],
 <!-- UPLIFT MEMBER PROFILE -->
 <section id="memberProfilePage" hidden>
 
-  <!-- OUR NEW PROFILE CODE WILL GO HERE -->
+<!-- PROFILE PHOTO -->
+<div class="member-profile-photo">
+  <img id="memberProfilePhoto" src="" alt="Member profile photo" hidden>
+</div>
+
+<!-- MEMBER INFORMATION -->
+<div class="member-profile-info">
+  <h2 id="memberProfileName">Member Name</h2>
+
+  <p id="memberProfileLocation"></p>
+
+  <p id="memberProfileBio"></p>
+</div>
+
+<!-- PROFILE ACTIONS -->
+<div class="member-profile-actions">
+  <button type="button" id="memberIncludeButton">
+    Include
+  </button>
+
+  <button type="button" id="memberMessageButton">
+    Message
+  </button>
+</div>
+
+<!-- PROFILE TABS -->
+<div class="member-profile-tabs">
+  <button type="button" class="active">Posts</button>
+  <button type="button">About</button>
+</div>
+
+<!-- MEMBER POSTS -->
+<div id="memberProfilePosts">
+  No posts to display yet.
+</div>
 
 </section>
 
@@ -1636,6 +1670,79 @@ function showNextStories(){
   color: #168b45;
   cursor: pointer;
 }
+/* UPLIFT MEMBER PROFILE */
+
+#memberProfilePage {
+  background: #ffffff;
+  padding: 16px;
+  color: #222222;
+}
+
+.member-profile-photo {
+  width: 100%;
+  height: 280px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f1f5f1;
+  margin-bottom: 18px;
+}
+
+.member-profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.member-profile-info h2 {
+  font-size: 23px;
+  margin: 8px 0;
+}
+
+.member-profile-info p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.member-profile-actions {
+  display: flex;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.member-profile-actions button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #16833b;
+  color: white;
+  font-weight: bold;
+}
+
+.member-profile-tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid #dddddd;
+  margin-top: 22px;
+}
+
+.member-profile-tabs button {
+  padding: 12px 8px;
+  border: none;
+  background: transparent;
+  font-weight: bold;
+  color: #555555;
+}
+
+.member-profile-tabs button.active {
+  color: #16833b;
+  border-bottom: 3px solid #16833b;
+}
+
+#memberProfilePosts {
+  padding: 18px 0;
+}
 </style>
 
 <button id="uplift-auth-open" type="button">Log in / Sign up</button>
@@ -2021,7 +2128,18 @@ async function openMemberProfile(memberId) {
   document.querySelector('.categories').hidden = true;
   document.querySelector('.stories').hidden = true;
 
-  profilePage.textContent = 'Loading member profile...';
+  const nameElement = document.getElementById('memberProfileName');
+  const locationElement = document.getElementById('memberProfileLocation');
+  const bioElement = document.getElementById('memberProfileBio');
+  const photoElement = document.getElementById('memberProfilePhoto');
+  const postsElement = document.getElementById('memberProfilePosts');
+
+  nameElement.textContent = 'Loading profile...';
+  locationElement.textContent = '';
+  bioElement.textContent = '';
+  photoElement.hidden = true;
+  photoElement.removeAttribute('src');
+  postsElement.textContent = 'No posts to display yet.';
 
   const { data, error } = await upliftSupabase.rpc(
     'get_profile_for_viewer_v2',
@@ -2030,35 +2148,35 @@ async function openMemberProfile(memberId) {
 
   if (error) {
     console.error('Member profile error:', error);
-    profilePage.textContent = 'Could not load this profile. Please try again.';
+    nameElement.textContent = 'Could not load profile.';
+    bioElement.textContent = 'Please try again.';
     return;
   }
 
   const member = Array.isArray(data) ? data[0] : data;
 
   if (!member) {
-    profilePage.textContent = 'This profile is unavailable or you do not have permission to view it.';
+    nameElement.textContent = 'Profile unavailable';
+    bioElement.textContent =
+      'This member has not granted you permission to view their private profile.';
     return;
   }
 
-  profilePage.textContent = '';
+  nameElement.textContent = member.full_name || 'UPLIFT Member';
 
-  const heading = document.createElement('h2');
-  heading.textContent = member.full_name || 'UPLIFT Member';
-
-  const location = document.createElement('p');
-  location.textContent = [
+  locationElement.textContent = [
     member.city,
     member.state_province,
     member.country
   ].filter(Boolean).join(' · ') || member.location || 'Location not added';
 
-  const bio = document.createElement('p');
-  bio.textContent = member.bio || 'No introduction added yet.';
+  bioElement.textContent =
+    member.bio || 'No introduction added yet.';
 
-  profilePage.appendChild(heading);
-  profilePage.appendChild(location);
-  profilePage.appendChild(bio);
+  if (member.avatar_url) {
+    photoElement.src = member.avatar_url;
+    photoElement.hidden = false;
+  }
 }
 /* LOAD INCOMING INCLUSION REQUESTS */
 async function loadIncludingRequests() {
