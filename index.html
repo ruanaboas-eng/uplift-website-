@@ -2174,71 +2174,14 @@ name.addEventListener('click', function () {
     list.appendChild(card);
   });
 }
- /* OPEN UPLIFT MEMBER PROFILE */
+/* OPEN UPLIFT MEMBER PROFILE */
 async function openMemberProfile(memberId) {
-  const profilePage = document.getElementById('memberProfilePage');
-
-  if (!profilePage) return;
-  alert('New UPLIFT profile code is running');
-
-  profilePage.hidden = false;
-  document.body.classList.add('member-profile-open');
-  document.getElementById('peoplePage').hidden = true;
-  document.querySelector('main').hidden = true;
-
-  document.querySelector('.search-wrap').hidden = true;
-  document.querySelector('.categories').hidden = true;
-  document.querySelector('.stories').hidden = true;
-
-  const nameElement = document.getElementById('memberProfileName');
-  const locationElement = document.getElementById('memberProfileLocation');
-  const bioElement = document.getElementById('memberProfileBio');
-  const photoElement = document.getElementById('memberProfilePhoto');
-  const postsElement = document.getElementById('memberProfilePosts');
-
-  nameElement.textContent = 'Loading profile...';
-  locationElement.textContent = '';
-  bioElement.textContent = '';
-  photoElement.hidden = true;
-  photoElement.removeAttribute('src');
-  postsElement.textContent = 'No posts to display yet.';
-
-  const { data, error } = await upliftSupabase.rpc(
-    'get_profile_for_viewer_v2',
-    { target_profile_id: memberId }
-  );
-
-  if (error) {
-    console.error('Member profile error:', error);
-    nameElement.textContent = 'Could not load profile.';
-    bioElement.textContent = 'Please try again.';
+  if (typeof window.openMemberProfile !== 'function') {
+    console.error('Global member profile loader is not available.');
     return;
   }
 
-  const member = Array.isArray(data) ? data[0] : data;
-
-  if (!member) {
-    nameElement.textContent = 'Profile unavailable';
-    bioElement.textContent =
-      'This member has not granted you permission to view their private profile.';
-    return;
-  }
-
-  nameElement.textContent = member.full_name || 'UPLIFT Member';
-
-  locationElement.textContent = [
-    member.city,
-    member.state_province,
-    member.country
-  ].filter(Boolean).join(' · ') || member.location || 'Location not added';
-
-  bioElement.textContent =
-    member.bio || 'No introduction added yet.';
-
-  if (member.avatar_url) {
-    photoElement.src = member.avatar_url;
-    photoElement.hidden = false;
-  }
+  return window.openMemberProfile(memberId);
 }
 /* LOAD INCOMING INCLUSION REQUESTS */
 async function loadIncludingRequests() {
