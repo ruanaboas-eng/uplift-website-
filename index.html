@@ -1099,36 +1099,32 @@ body.member-profile-open #uplift-auth-userbar {
   <img id="memberProfilePhoto" src="" alt="Member profile photo" hidden>
 </div>
 
+
 <!-- MEMBER INFORMATION -->
 <div class="member-profile-info">
   <h2 id="memberProfileName">Member Name</h2>
 
   <p id="memberProfileLocation"></p>
 
+  <!-- MEMBER STATISTICS -->
+  <div class="member-profile-stats">
+
+    <div class="profile-stat">
+      <strong id="memberTotalPosts">0</strong>
+      <span>Total Posts</span>
+    </div>
+
+    <div class="profile-stat">
+      <strong id="memberTotalConnections">0</strong>
+      <span>Total Connections</span>
+    </div>
+
+  </div>
+
+  <!-- MEMBER INTRODUCTION -->
   <p id="memberProfileBio"></p>
 </div>
 
-<!-- PROFILE ACTIONS -->
-<div class="member-profile-actions">
-  <button type="button" id="memberIncludeButton">
-    Include
-  </button>
-
-  <button type="button" id="memberMessageButton">
-    Message
-  </button>
-</div>
-
-<!-- PROFILE TABS -->
-<div class="member-profile-tabs">
-  <button type="button" class="active">Posts</button>
-  <button type="button">About</button>
-</div>
-
-<!-- MEMBER POSTS -->
-<div id="memberProfilePosts">
-  No posts to display yet.
-</div>
 
 </section>
 
@@ -1779,6 +1775,32 @@ function showNextStories(){
 #memberProfilePosts {
   padding: 18px 0;
 }
+  
+/* UPLIFT MEMBER PROFILE STATISTICS */
+.member-profile-stats {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  margin: 18px 0;
+}
+
+.profile-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-stat strong {
+  font-size: 22px;
+  font-weight: 700;
+  color: #16833b;
+}
+
+.profile-stat span {
+  font-size: 13px;
+  color: #666666;
+}
+
 </style>
 
 <button id="uplift-auth-open" type="button">Log in / Sign up</button>
@@ -2344,6 +2366,7 @@ async function loadIncludingRequests() {
   });
 }
 
+
 /* OPEN MEMBER PROFILE */
 window.openMemberProfile = async function (memberId) {
   if (!memberId) {
@@ -2351,8 +2374,16 @@ window.openMemberProfile = async function (memberId) {
     return;
   }
 
+  const profilePage = document.getElementById('memberProfilePage');
+
+  if (!profilePage) {
+    alert('Member profile section could not be found.');
+    return;
+  }
+
+  // Load member profile using existing privacy rules
   const { data, error } = await upliftSupabase.rpc(
-    'get_profile_for_viewer',
+    'get_profile_for_viewer_v2',
     {
       target_profile_id: memberId
     }
@@ -2371,47 +2402,66 @@ window.openMemberProfile = async function (memberId) {
 
   const member = data[0];
 
-  const profilePage = document.createElement('section');
-  profilePage.id = 'memberProfilePage';
-  profilePage.style.cssText =
-    'position:fixed;inset:0;background:white;z-index:9999;overflow-y:auto;padding:20px;font-family:Arial,sans-serif;';
+  // Load real profile statistics
+  const { data: stats, error: statsError } =
+    await upliftSupabase.rpc(
+      'get_member_profile_stats',
+      {
+        target_profile_id: memberId
+      }
+    );
 
-  const backButton = document.createElement('button');
-  backButton.textContent = '← Back';
-  backButton.style.cssText = 'padding:10px 16px;margin-bottom:25px;';
-  backButton.addEventListener('click', function () {
-    profilePage.remove();
-  });
-
-  const name = document.createElement('h2');
-  name.textContent = member.full_name || 'UPLIFT Member';
-
-  const avatar = document.createElement('div');
-  avatar.style.cssText =
-    'width:100px;height:100px;border-radius:50%;background:#e8f5e9;display:flex;align-items:center;justify-content:center;margin-bottom:20px;overflow:hidden;';
-
-  if (member.avatar_url) {
-    const image = document.createElement('img');
-    image.src = member.avatar_url;
-    image.alt = 'Profile picture';
-    image.style.cssText = 'width:100%;height:100%;object-fit:cover;';
-    avatar.appendChild(image);
-  } else {
-    avatar.textContent = 'U';
-    avatar.style.fontSize = '36px';
-    avatar.style.color = '#16833b';
+  if (statsError || !stats || stats.length === 0) {
+    console.error('Profile statistics error:', statsError);
+    alert('Profile loaded, but statistics could not be retrieved.');
+    return;
   }
 
-  const location = document.createElement('p');
-  location.textContent = member.location || 'Location not provided';
+  const memberStats = stats[0];
 
-  profilePage.appendChild(backButton);
-  profilePage.appendChild(avatar);
-  profilePage.appendChild(name);
-  profilePage.appendChild(location);
+  // Display member information
+  document.getElementById('memberProfileName').textContent =
+    member.full_name || 'UPLIFT Member';
 
-  document.body.appendChild(profilePage);
+  const locationParts = [
+    member.city,
+    member.state_province,
+    member.country
+  ].filter(Boolean);
+
+  document.getElementById('memberProfileLocation').textContent =
+    locationParts.length
+      ? locationParts.join(' · ')
+      : member.location || 'Location not provided';
+
+  document.getElementById('memberProfileBio').textContent =
+    member.bio || '';
+
+  // Display profile photo
+  const photo = document.getElementById('memberProfilePhoto');
+
+  if (member.avatar_url) {
+    photo.src = member.avatar_url;
+    photo.hidden = false;
+  } else {
+    photo.src = '';
+    photo.hidden = true;
+  }
+
+  // Display real statistics
+  document.getElementById('memberTotalPosts').textContent =
+    Number(memberStats.total_posts);
+
+  document.getElementById('memberTotalConnections').textContent =
+    Number(memberStats.total_connections);
+
+  // Open the existing profile page
+  profilePage.hidden = false;
+  document.body.classList.add('member-profile-open');
+
+  window.scrollTo(0, 0);
 };
+
 /* LOAD INCLUDED MEMBERS */
 async function loadIncludedMembers() {
   const list = document.getElementById('connectionsList');
