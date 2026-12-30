@@ -785,18 +785,17 @@ body.member-profile-open .topbar {
   display: none !important;
 }
 
-/* FULL-WIDTH MEMBER PROFILE PHOTO */
-#memberProfilePage {
-  padding: 0;
-  margin: 0;
-}
 
+/* LARGE UPLIFT MEMBER PROFILE PHOTO */
 .member-profile-photo {
   width: 100%;
-  height: 340px;
-  border-radius: 0;
+  height: 55vh;
+  min-height: 400px;
+  max-height: 520px;
+  border-radius: 0 0 32px 32px;
   overflow: hidden;
-  margin: 0 0 18px;
+  background: #f1f5f1;
+  margin: 0;
 }
 
 .member-profile-photo img {
@@ -804,6 +803,19 @@ body.member-profile-open .topbar {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* PROFILE INFORMATION OVERLAPS PHOTO */
+.member-profile-info {
+  position: relative;
+  background: #ffffff;
+  margin-top: -30px;
+  padding: 24px 20px 0;
+  border-radius: 28px 28px 0 0;
+}
+/* HIDE ACCOUNT BAR ON MEMBER PROFILES */
+body.member-profile-open #uplift-auth-userbar {
+  display: none !important;
 }
 </style>
 </head>
