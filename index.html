@@ -2174,15 +2174,104 @@ name.addEventListener('click', function () {
     list.appendChild(card);
   });
 }
+
 /* OPEN UPLIFT MEMBER PROFILE */
-async function openMemberProfile(memberId) {
-  if (typeof window.openMemberProfile !== 'function') {
-    console.error('Global member profile loader is not available.');
+window.openMemberProfile = async function (memberId) {
+  const profilePage = document.getElementById('memberProfilePage');
+
+  const nameEl = document.getElementById('memberProfileName');
+  const locationEl = document.getElementById('memberProfileLocation');
+  const bioEl = document.getElementById('memberProfileBio');
+  const photoEl = document.getElementById('memberProfilePhoto');
+  const postsEl = document.getElementById('memberTotalPosts');
+  const connectionsEl = document.getElementById('memberTotalConnections');
+
+  if (!memberId || !profilePage) {
+    console.error('Member profile page or member ID missing.');
     return;
   }
 
-  return window.openMemberProfile(memberId);
-}
+  if (nameEl) nameEl.textContent = 'Loading profile...';
+  if (locationEl) locationEl.textContent = '';
+  if (bioEl) bioEl.textContent = '';
+  if (postsEl) postsEl.textContent = '0';
+  if (connectionsEl) connectionsEl.textContent = '0';
+
+  try {
+    const { data, error } = await upliftSupabase.rpc(
+      'get_profile_for_viewer_v2',
+      { target_profile_id: memberId }
+    );
+
+    if (error) throw error;
+
+    const profile = Array.isArray(data) ? data[0] : data;
+
+    if (!profile) {
+      if (nameEl) nameEl.textContent = 'Profile unavailable';
+      return;
+    }
+
+    if (nameEl) {
+      nameEl.textContent = profile.full_name || 'UPLIFT Member';
+    }
+
+    if (locationEl) {
+      locationEl.textContent =
+        [
+          profile.city,
+          profile.state_province,
+          profile.country
+        ].filter(Boolean).join(' · ') || profile.location || '';
+    }
+
+    if (bioEl) {
+      bioEl.textContent = profile.bio || '';
+    }
+
+    if (photoEl) {
+      if (profile.avatar_url) {
+        photoEl.src = profile.avatar_url;
+        photoEl.hidden = false;
+      } else {
+        photoEl.removeAttribute('src');
+        photoEl.hidden = true;
+      }
+    }
+
+    const { data: statsData, error: statsError } =
+      await upliftSupabase.rpc(
+        'get_member_profile_stats',
+        { target_profile_id: memberId }
+      );
+
+    if (statsError) throw statsError;
+
+    const stats = Array.isArray(statsData)
+      ? statsData[0]
+      : statsData;
+
+    if (postsEl) {
+      postsEl.textContent = stats?.total_posts ?? 0;
+    }
+
+    if (connectionsEl) {
+      connectionsEl.textContent = stats?.total_connections ?? 0;
+    }
+
+    profilePage.hidden = false;
+    profilePage.classList.add('member-profile-open');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  } catch (error) {
+    console.error('Member profile loading failed:', error);
+
+    if (nameEl) {
+      nameEl.textContent = 'Unable to load profile';
+    }
+  }
+};
+
 /* LOAD INCOMING INCLUSION REQUESTS */
 async function loadIncludingRequests() {
   const list = document.getElementById('includingList');
