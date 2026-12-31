@@ -2244,6 +2244,9 @@ window.openMemberProfile = async function (memberId) {
     if (bioEl) bioEl.textContent = profile.bio || '';
 
     if (photoEl) {
+      photoEl.onerror = function () {
+  alert('PROFILE PHOTO URL FAILED: ' + photoEl.src);
+};
       if (profile.avatar_url) {
         photoEl.src = profile.avatar_url;
         photoEl.hidden = false;
