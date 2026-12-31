@@ -2175,10 +2175,10 @@ name.addEventListener('click', function () {
   });
 }
 
+
 /* OPEN UPLIFT MEMBER PROFILE */
 window.openMemberProfile = async function (memberId) {
   const profilePage = document.getElementById('memberProfilePage');
-
   const nameEl = document.getElementById('memberProfileName');
   const locationEl = document.getElementById('memberProfileLocation');
   const bioEl = document.getElementById('memberProfileBio');
@@ -2187,9 +2187,12 @@ window.openMemberProfile = async function (memberId) {
   const connectionsEl = document.getElementById('memberTotalConnections');
 
   if (!memberId || !profilePage) {
-    console.error('Member profile page or member ID missing.');
+    alert('Profile page or Member ID is missing.');
     return;
   }
+
+  profilePage.hidden = false;
+  document.body.classList.add('member-profile-open');
 
   if (nameEl) nameEl.textContent = 'Loading profile...';
   if (locationEl) locationEl.textContent = '';
@@ -2203,12 +2206,15 @@ window.openMemberProfile = async function (memberId) {
       { target_profile_id: memberId }
     );
 
-    if (error) throw error;
+    if (error) {
+      throw new Error('Profile request: ' + error.message);
+    }
 
     const profile = Array.isArray(data) ? data[0] : data;
 
     if (!profile) {
       if (nameEl) nameEl.textContent = 'Profile unavailable';
+      alert('Supabase returned no profile for this Member ID.');
       return;
     }
 
@@ -2217,12 +2223,11 @@ window.openMemberProfile = async function (memberId) {
     }
 
     if (locationEl) {
-      locationEl.textContent =
-        [
-          profile.city,
-          profile.state_province,
-          profile.country
-        ].filter(Boolean).join(' · ') || profile.location || '';
+      locationEl.textContent = [
+        profile.city,
+        profile.state_province,
+        profile.country
+      ].filter(Boolean).join(' · ') || profile.location || '';
     }
 
     if (bioEl) {
@@ -2245,22 +2250,23 @@ window.openMemberProfile = async function (memberId) {
         { target_profile_id: memberId }
       );
 
-    if (statsError) throw statsError;
+    if (statsError) {
+      console.error('Profile statistics error:', statsError);
+      alert('Profile loaded, but statistics failed: ' + statsError.message);
+    } else {
+      const stats = Array.isArray(statsData)
+        ? statsData[0]
+        : statsData;
 
-    const stats = Array.isArray(statsData)
-      ? statsData[0]
-      : statsData;
+      if (postsEl) {
+        postsEl.textContent = stats?.total_posts ?? 0;
+      }
 
-    if (postsEl) {
-      postsEl.textContent = stats?.total_posts ?? 0;
+      if (connectionsEl) {
+        connectionsEl.textContent = stats?.total_connections ?? 0;
+      }
     }
 
-    if (connectionsEl) {
-      connectionsEl.textContent = stats?.total_connections ?? 0;
-    }
-
-    profilePage.hidden = false;
-    document.body.classList.add('member-profile-open');
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
   } catch (error) {
@@ -2269,6 +2275,8 @@ window.openMemberProfile = async function (memberId) {
     if (nameEl) {
       nameEl.textContent = 'Unable to load profile';
     }
+
+    alert('UPLIFT PROFILE ERROR: ' + error.message);
   }
 };
 
