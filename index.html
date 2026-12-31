@@ -2244,17 +2244,24 @@ window.openMemberProfile = async function (memberId) {
     if (bioEl) bioEl.textContent = profile.bio || '';
 
     if (photoEl) {
-      photoEl.onerror = function () {
-  alert('PROFILE PHOTO URL FAILED: ' + photoEl.src);
-};
-      if (profile.avatar_url) {
-        photoEl.src = profile.avatar_url;
-        photoEl.hidden = false;
-      } else {
-        photoEl.removeAttribute('src');
-        photoEl.hidden = true;
-      }
-    }
+  alert(
+    'Photo URL returned by Supabase:\n' +
+    (profile.avatar_url || 'EMPTY — no avatar_url returned')
+  );
+
+  photoEl.onerror = function () {
+    alert('The photo URL exists, but the image failed to load.');
+  };
+
+  if (profile.avatar_url) {
+    photoEl.src = profile.avatar_url;
+    photoEl.hidden = false;
+  } else {
+    photoEl.removeAttribute('src');
+    photoEl.hidden = true;
+  }
+}
+      
 
     const { data: statsData, error: statsError } =
       await upliftSupabase.rpc(
