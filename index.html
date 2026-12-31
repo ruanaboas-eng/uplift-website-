@@ -2260,7 +2260,7 @@ window.openMemberProfile = async function (memberId) {
     }
 
     profilePage.hidden = false;
-    profilePage.classList.add('member-profile-open');
+    document.body.classList.add('member-profile-open');
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
   } catch (error) {
@@ -2399,100 +2399,6 @@ async function loadIncludingRequests() {
 }
 
 
-/* OPEN MEMBER PROFILE */
-window.openMemberProfile = async function (memberId) {
-  if (!memberId) {
-    alert('Member profile could not be identified.');
-    return;
-  }
-
-  const profilePage = document.getElementById('memberProfilePage');
-
-  if (!profilePage) {
-    alert('Member profile section could not be found.');
-    return;
-  }
-
-  // Load member profile using existing privacy rules
-  const { data, error } = await upliftSupabase.rpc(
-    'get_profile_for_viewer_v2',
-    {
-      target_profile_id: memberId
-    }
-  );
-
-  if (error) {
-    console.error('Profile access error:', error);
-    alert('Could not load this profile. Please try again.');
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    alert('This member has not granted you permission to view their private profile.');
-    return;
-  }
-
-  const member = data[0];
-
-  // Load real profile statistics
-  const { data: stats, error: statsError } =
-    await upliftSupabase.rpc(
-      'get_member_profile_stats',
-      {
-        target_profile_id: memberId
-      }
-    );
-
-  if (statsError || !stats || stats.length === 0) {
-    console.error('Profile statistics error:', statsError);
-    alert('Profile loaded, but statistics could not be retrieved.');
-    return;
-  }
-
-  const memberStats = stats[0];
-
-  // Display member information
-  document.getElementById('memberProfileName').textContent =
-    member.full_name || 'UPLIFT Member';
-
-  const locationParts = [
-    member.city,
-    member.state_province,
-    member.country
-  ].filter(Boolean);
-
-  document.getElementById('memberProfileLocation').textContent =
-    locationParts.length
-      ? locationParts.join(' · ')
-      : member.location || 'Location not provided';
-
-  document.getElementById('memberProfileBio').textContent =
-    member.bio || '';
-
-  // Display profile photo
-  const photo = document.getElementById('memberProfilePhoto');
-
-  if (member.avatar_url) {
-    photo.src = member.avatar_url;
-    photo.hidden = false;
-  } else {
-    photo.src = '';
-    photo.hidden = true;
-  }
-
-  // Display real statistics
-  document.getElementById('memberTotalPosts').textContent =
-    Number(memberStats.total_posts);
-
-  document.getElementById('memberTotalConnections').textContent =
-    Number(memberStats.total_connections);
-
-  // Open the existing profile page
-  profilePage.hidden = false;
-  document.body.classList.add('member-profile-open');
-
-  window.scrollTo(0, 0);
-};
 
 /* LOAD INCLUDED MEMBERS */
 async function loadIncludedMembers() {
