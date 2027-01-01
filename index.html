@@ -2530,7 +2530,14 @@ window.openMyProfile = async function () {
     return;
   }
 
-  window.openMemberProfile(data.user.id);
+  // Close the Main Menu
+  const menu = document.getElementById('mainMenuPanel');
+  if (menu) {
+    menu.classList.remove('show');
+  }
+
+  // Open your own profile
+  await window.openMemberProfile(data.user.id);
 };
 
 
