@@ -2220,28 +2220,64 @@ function showNextStories(){
       }
     }
   });
+async function loadMenuProfile(user) {
+const nameEl = document.getElementById('menuProfileName');
+const locationEl = document.getElementById('menuProfileLocation');
+const photoEl = document.getElementById('menuProfilePhoto');
 
+if (!user) return;
+
+nameEl.textContent = 'Loading profile...';
+
+const { data, error } = await upliftSupabase.rpc(
+'get_profile_for_viewer_v2',
+{ target_profile_id: user.id }
+);
+
+if (error) {
+console.error('Menu profile error:', error);
+nameEl.textContent = 'Profile unavailable';
+return;
+}
+
+const profile = Array.isArray(data) ? data[0] : data;
+
+if (!profile) {
+nameEl.textContent = 'My Profile';
+return;
+}
+
+nameEl.textContent = profile.full_name || 'My Profile';
+
+locationEl.textContent = [
+profile.city,
+profile.state_province,
+profile.country
+].filter(Boolean).join(' · ') || profile.location || '';
+
+photoEl.style.backgroundImage = profile.avatar_url
+? `url("${profile.avatar_url}")`
+: 'none';
+
+photoEl.style.backgroundSize = 'cover';
+photoEl.style.backgroundPosition = 'center';
+}
   function updateUserBar(user) {
-    if (user) {
-      userEmail.textContent = user.email;
-      userBar.style.display = 'block';
-      openButton.style.display = 'none';
-    } else {
-      userBar.style.display = 'none';
-      openButton.style.display = 'block';
-    }
+  if (user) {
+    userEmail.textContent = user.email;
+    userBar.style.display = 'block';
+    openButton.style.display = 'none';
+  } else {
+    userBar.style.display = 'none';
+    openButton.style.display = 'block';
+
+    document.getElementById('menuProfileName').textContent = 'My Profile';
+    document.getElementById('menuProfileLocation').textContent = 'Your location';
+    document.getElementById('menuProfilePhoto').style.backgroundImage = 'none';
   }
 
-  document.getElementById('uplift-auth-signout')
-    .addEventListener('click', async function () {
-      var result = await upliftSupabase.auth.signOut();
-
-      if (result.error) {
-        alert(result.error.message);
-      } else {
-        updateUserBar(null);
-      }
-    });
+  loadMenuProfile(user);
+}
 
 
 
