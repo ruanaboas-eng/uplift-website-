@@ -2485,15 +2485,6 @@ window.openMemberProfile = async function (memberId) {
 
     if (photoEl) {
   if (profile.avatar_url) {
-    photoEl.style.backgroundImage = `url("${profile.avatar_url}")`;
-    photoEl.style.backgroundSize = 'cover';
-    photoEl.style.backgroundPosition = 'center';
-  } else {
-    photoEl.style.backgroundImage = 'none';
-  }
-}
-
-  if (profile.avatar_url) {
     photoEl.src = profile.avatar_url;
     photoEl.hidden = false;
   } else {
