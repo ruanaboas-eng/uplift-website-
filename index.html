@@ -835,6 +835,123 @@ max-height: 520px;
 body.member-profile-open #uplift-auth-userbar {
   display: none !important;
 }
+
+  /* UPLIFT FULL SCREEN MAIN MENU */
+.main-menu-panel {
+display: none;
+position: fixed;
+inset: 0;
+width: 100%;
+height: 100vh;
+height: 100dvh;
+overflow-y: auto;
+box-sizing: border-box;
+background: #ffffff;
+z-index: 9999;
+padding: 12px;
+}
+
+.main-menu-panel.show {
+display: block;
+}
+
+.menu-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+background: #078b45;
+color: white;
+padding: 14px 10px;
+border-radius: 10px;
+}
+
+.menu-header strong {
+font-size: 23px;
+}
+
+.menu-header button {
+background: transparent;
+border: none;
+color: white;
+font-size: 15px;
+}
+
+.menu-profile {
+display: flex;
+align-items: center;
+gap: 12px;
+margin: 15px 0;
+padding: 12px;
+background: #e8f6ee;
+border-radius: 14px;
+}
+
+.menu-profile-photo {
+width: 95px;
+height: 95px;
+flex-shrink: 0;
+border-radius: 12px;
+background: #d5e9dc;
+}
+
+.menu-profile h2 {
+margin: 0 0 5px;
+}
+
+.menu-profile p {
+margin: 5px 0;
+}
+
+.menu-profile button {
+background: #078b45;
+color: white;
+border: none;
+padding: 8px 12px;
+border-radius: 8px;
+}
+
+.main-menu-panel h3 {
+margin: 18px 0 10px;
+color: #078b45;
+}
+
+.menu-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 9px;
+}
+
+.menu-item {
+padding: 15px 10px;
+border: 1px solid #d5e5da;
+border-radius: 10px;
+background: white;
+color: #222222;
+font-weight: 600;
+}
+
+.menu-settings {
+display: grid;
+gap: 7px;
+}
+
+.menu-logout {
+margin-top: 20px;
+padding: 16px;
+text-align: center;
+color: #c51616;
+background: #ffe8e8;
+border: 1px solid #ed9999;
+border-radius: 10px;
+font-weight: bold;
+}
+
+.menu-footer {
+text-align: center;
+color: #078b45;
+padding: 20px 5px;
+font-weight: bold;
+}
 </style>
 </head>
 <body>
@@ -886,13 +1003,57 @@ body.member-profile-open #uplift-auth-userbar {
   </div>
 </header>
 <div id="mainMenuPanel" class="main-menu-panel">
-<h3>Main Menu</h3>
-<p>My Profile</p>
-<p>Settings</p>
-<p>Privacy &amp; Security</p>
-<p>Help &amp; Support</p>
-<p>About UPLIFT</p>
-<p>Sign Out</p>
+
+<div class="menu-header">
+<button onclick="toggleMainMenu()">← Back</button>
+<strong>⬆ UPLIFT</strong>
+<button onclick="toggleMainMenu()">⌂ Home</button>
+</div>
+
+<div class="menu-profile">
+<div id="menuProfilePhoto" class="menu-profile-photo"></div>
+<div>
+<h2 id="menuProfileName">My Profile</h2>
+<p id="menuProfileLocation">Your location</p>
+<button>View My Profile →</button>
+</div>
+</div>
+
+<h3>Your UPLIFT</h3>
+<div class="menu-grid">
+<div class="menu-item">My Profile</div>
+<div class="menu-item">People</div>
+<div class="menu-item">Messages</div>
+<div class="menu-item">Notifications</div>
+</div>
+
+<h3>Discover &amp; Explore</h3>
+<div class="menu-grid">
+<div class="menu-item">Jobs</div>
+<div class="menu-item">Business</div>
+<div class="menu-item">Education</div>
+<div class="menu-item">Marketplace</div>
+<div class="menu-item">Sports</div>
+<div class="menu-item">Music</div>
+</div>
+
+<h3>Account &amp; Support</h3>
+<div class="menu-settings">
+<div class="menu-item">Settings</div>
+<div class="menu-item">Privacy &amp; Security</div>
+<div class="menu-item">Account Management</div>
+<div class="menu-item">Help &amp; Support</div>
+<div class="menu-item">About UPLIFT</div>
+</div>
+
+<div class="menu-logout">
+Log Out
+</div>
+
+<div class="menu-footer">
+UPLIFT — Connecting the World. Empowering Everyone.
+</div>
+
 </div>
 <form class="search-wrap" id="searchForm">
   <svg class="search-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="13" cy="13" r="8"/><path d="m19 19 9 9"/></svg>
