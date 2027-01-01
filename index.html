@@ -2484,14 +2484,14 @@ window.openMemberProfile = async function (memberId) {
     if (bioEl) bioEl.textContent = profile.bio || '';
 
     if (photoEl) {
-  alert(
-    'Photo URL returned by Supabase:\n' +
-    (profile.avatar_url || 'EMPTY — no avatar_url returned')
-  );
-
-  photoEl.onerror = function () {
-    alert('The photo URL exists, but the image failed to load.');
-  };
+  if (profile.avatar_url) {
+    photoEl.style.backgroundImage = `url("${profile.avatar_url}")`;
+    photoEl.style.backgroundSize = 'cover';
+    photoEl.style.backgroundPosition = 'center';
+  } else {
+    photoEl.style.backgroundImage = 'none';
+  }
+}
 
   if (profile.avatar_url) {
     photoEl.src = profile.avatar_url;
