@@ -1015,7 +1015,7 @@ font-weight: bold;
 <div>
 <h2 id="menuProfileName">My Profile</h2>
 <p id="menuProfileLocation">Your location</p>
-<button>View My Profile →</button>
+<button type="button" onclick="openMyProfile()">View My Profile →</button>
 </div>
 </div>
 
@@ -2530,7 +2530,17 @@ window.openMemberProfile = async function (memberId) {
     alert('PROFILE ERROR: ' + error.message);
   }
 };
+/* OPEN MY OWN PROFILE */
+window.openMyProfile = async function () {
+  const { data, error } = await upliftSupabase.auth.getUser();
 
+  if (error || !data.user) {
+    alert('Please log in to view your profile.');
+    return;
+  }
+
+  window.openMemberProfile(data.user.id);
+};
 
 
 /* LOAD INCOMING INCLUSION REQUESTS */
